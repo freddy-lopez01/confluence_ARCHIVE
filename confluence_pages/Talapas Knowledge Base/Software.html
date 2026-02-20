@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Software</title></head>
+<body>
+<h1>Software</h1>
+<h1 id="Software-🚧Thispagetreeisunderconstruction🚧"><strong>🚧 This page tree is under construction 🚧</strong></h1><p>There are hundred if not thousands of software packages and library modules for various programming languages installed on Talapas.  The good news is that whatever you need is likely to already be present.  (And if not, we can often quickly add it.)  The bad news is that sometimes it can be difficult to find.</p><p>The software on Talapas is available via a number of mechanisms.  This is partly due to the historical evolution of Talapas, and partly because using multiple mechanisms allows us to get software running for you as quickly as possible.</p><p>The fundamental mechanism is called &quot;Environment Modules&quot;.  Layered on that are several alternative mechanisms: Anaconda, Spack, and EasyBuild.  In addition, some programming languages like Python and R provide their own mechanisms for adding libraries (and sometimes commands).</p><h1 id="Software-EnvironmentModules">Environment Modules</h1><p>This mechanism provides a way to allow multiple versions of a piece of software to be installed at the same time.  We use the most popular implementation, <a class="external-link" href="https://www.tacc.utexas.edu/research-development/tacc-projects/lmod" rel="nofollow">Lmod</a>. The multiple software versions are installed in different locations, and the &quot;module load&quot; command modifies <code>$PATH</code> to make them available in a particular shell.  In practice, other similar environment variables may also be modified, and occasionally shell aliases are added.  The sum effect is to make the package available as with a traditional install.</p><p>To be concrete, you can do something like this to load a particular version of MATLAB:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">$ module avail matlab
+
+------------------------------- /packages/modulefiles/Core -------------------------------------
+   matlab/R2016b    matlab/R2017b    matlab/R2018b (D)    matlab/R2019b    matlab/R2020b
+
+  Where:
+   D:  Default Module
+
+Use &quot;module spider&quot; to find all possible modules.
+Use &quot;module keyword key1 key2 ...&quot; to search for all possible modules matching any of the &quot;keys&quot;.
+
+$ module load matlab/R2020b</pre>
+</div></div><p>Once you've done this, the 'matlab' command for that version will be in your path, and running it will run that version.  More information is available in our <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756856/How-to+Use+LMOD" data-linked-resource-id="2755756856" data-linked-resource-version="1" data-linked-resource-type="page">how-to guide on modules.</a></p><p>Some users like to load modules in their &quot;dot&quot; files so that they will always be present.  Although this has advantages, we recommend against it in general.  Instead, consider loading modules as you need them, either in your shell, via a 'source' file, or in your SLURM scripts.  In the long run, this is more reliable and reproducible.</p><h1 id="Software-Anaconda">Anaconda</h1><p>We also have software provided by <a class="external-link" href="https://www.anaconda.com/" rel="nofollow">Anaconda</a>.  This is compiled upstream and is nice because users can easily also install similar software on their own machines.  (Usually, Linux, Windows, and Mac versions are available.)</p><p>The most common way to use this is to load 'tensorflow' or 'tensorflow2'.  These modules actually load 'miniconda' and then activate an Anaconda environment that provides a lot of software, particularly software useful for machine learning and other scientific computing tasks.  As you might expect, 'tensorflow' provides TensorFlow version 1, and 'tensorflow2' provides TensorFlow version 2.  Both have 'numpy', 'scipy', and many other similar Python libraries.</p><p>More generically, you can just load 'miniconda'.  If you then run 'conda env list', you will see a list of independent conda environments that provides various sets of software.  Some have names indicating the primary software they provide.  You can list the contents of each environment, or perhaps easier, just ask us.</p><p>There are also legacy modules 'anaconda3' and 'anaconda2'.  These are older Anaconda installs, and usually you should avoid unless you are already using them.  For the most part, we no longer update these.  (Notably, most software is installed in the 'base' environment, which can cause problems.)</p><h1 id="Software-Spack">Spack</h1><p>This mechanism provides a way for us to compile a lot of software locally.  It's more complex and harder to use, and usually we prefer Anaconda when that's a solution.  See the documentation for <a class="external-link" href="https://spack.io/" rel="nofollow">Spack</a>.</p><p>To enable these packages, type 'module load racs-spack'.  Then use 'spack find' and 'spack list'.  To see what's already install and what could be installed, respectively.</p><h1 id="Software-EasyBuild">EasyBuild</h1><p><a class="external-link" href="https://easybuild.io/" rel="nofollow">EasyBuild</a> is a build system similar to Spack, but RACS no longer uses it.  Our legacy packages are still available using 'module load racs-eb', but generally you should avoid them, as we no longer update these packages, and they are quite old at this point.</p><p>There is a second EasyBuild set of packages available via 'module load easybuild'.  This is a community tree updated and supported by Jason Sydes.  We can answer simple questions, but generally support is provided by him.  Unless you were advised to load this for a class or research group, this is available on an as-is basis.</p><h1 id="Software-UserSoftware">User Software</h1><p>It's worth mentioning that you are welcome to install any software you like on Talapas (as long as licenses are complied with).  Given the quotas on home directories, usually you will want to put this in your '/projects' directory.  If you intend for other members of your lab to also use it, 'shared' is an ideal location.  We'd be happy to provide specific advice.</p><p>The main advantage is that you can do what you like, as quickly as you can.  A potential downside is that it's harder for us to help if something goes wrong.</p><h1 id="Software-Details">Details</h1><p>The most important thing to realize is that any given command can only come from one source.  Many options above provide the 'python3' command, for example, but if you load more than one, your results may be unreliable.  As a first cut, usually the last thing loaded &quot;wins&quot; in case of a conflict.  The full story is more complicated, though, and if you load clashing packages, it's not difficult to end up in a situation with subtle failures.  In any given shell (or SLURM script), it's best to load as few modules as possible.</p><h1 id="Software-Relatedarticles">Related articles</h1><p></p>
+
+
+
+
+
+
+
+
+
+
+
+    
+    <ul class="content-by-label">
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755758123" data-linked-resource-id="2755758123" data-linked-resource-type="page" data-linked-resource-version="3" href="/wiki/spaces/TW/pages/2755758123/Software+Python+Python2+and+Python3">Software: Python (Python2 and Python3)</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="2625110035"><a class="aui-label-split-main" href="/wiki/label/conda" rel="tag">conda</a></li><li class="aui-label " data-label-id="7287764"><a class="aui-label-split-main" href="/wiki/label/software" rel="tag">software</a></li><li class="aui-label " data-label-id="764674075"><a class="aui-label-split-main" href="/wiki/label/python" rel="tag">python</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755758080" data-linked-resource-id="2755758080" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755758080/Software+Stata">Software: Stata</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="168099904"><a class="aui-label-split-main" href="/wiki/label/stata" rel="tag">stata</a></li><li class="aui-label " data-label-id="171311147"><a class="aui-label-split-main" href="/wiki/label/statistics" rel="tag">statistics</a></li><li class="aui-label " data-label-id="7287764"><a class="aui-label-split-main" href="/wiki/label/software" rel="tag">software</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755758051" data-linked-resource-id="2755758051" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755758051/Software+SAS">Software: SAS</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7287764"><a class="aui-label-split-main" href="/wiki/label/software" rel="tag">software</a></li><li class="aui-label " data-label-id="171343916"><a class="aui-label-split-main" href="/wiki/label/sas" rel="tag">sas</a></li><li class="aui-label " data-label-id="171311147"><a class="aui-label-split-main" href="/wiki/label/statistics" rel="tag">statistics</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757873" data-linked-resource-id="2755757873" data-linked-resource-type="page" data-linked-resource-version="4" href="/wiki/spaces/TW/pages/2755757873/Software">Software</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7287762"><a class="aui-label-split-main" href="/wiki/label/modules" rel="tag">modules</a></li><li class="aui-label " data-label-id="7287764"><a class="aui-label-split-main" href="/wiki/label/software" rel="tag">software</a></li><li class="aui-label " data-label-id="7287767"><a class="aui-label-split-main" href="/wiki/label/compilers" rel="tag">compilers</a></li><li class="aui-label " data-label-id="7287345"><a class="aui-label-split-main" href="/wiki/label/mpi" rel="tag">mpi</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756856" data-linked-resource-id="2755756856" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755756856/How-to+Use+LMOD">How-to Use LMOD</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7287764"><a class="aui-label-split-main" href="/wiki/label/software" rel="tag">software</a></li><li class="aui-label " data-label-id="7287762"><a class="aui-label-split-main" href="/wiki/label/modules" rel="tag">modules</a></li><li class="aui-label " data-label-id="7321200"><a class="aui-label-split-main" href="/wiki/label/lmod" rel="tag">lmod</a></li><li class="aui-label " data-label-id="6762265"><a class="aui-label-split-main" href="/wiki/label/kb-how-to-article" rel="tag">kb-how-to-article</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+    </ul>
+<p><br/></p>
+</body>
+</html>

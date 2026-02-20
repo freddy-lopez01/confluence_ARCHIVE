@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-To: Tracking Submitted Job Status</title></head>
+<body>
+<h1>How-To: Tracking Submitted Job Status</h1>
+<p>When submitting jobs to Talapas using SLURM, tracking their progress can become tedious, especially when using manual commands like <code>squeue</code> to monitor the queue. Using SLURM's built-in email notification options can streamline this process, providing automated updates about your job status without needing to manually check or run expensive watch scripts.</p><h2 id="How-To:TrackingSubmittedJobStatus-HowtoUse#SBATCH--mail-typeand#SBATCH--mail-user">How to Use <code>#SBATCH --mail-type</code> and <code>#SBATCH --mail-user</code></h2><p>To enable email notifications, include the following options in your SLURM job submission script:</p><h3 id="How-To:TrackingSubmittedJobStatus-Example:">Example:</h3><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash -l
+#SBTACH --account=racs
+#SBATCH --partition=preempt
+#SBATCH --job-name=testSlurmEmail
+#SBATCH --output=testSlurm.out
+#SBATCH --error=testSlurm.err
+#SBATCH --time=0-00:01:00
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem-per-cpu=500M
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=flopez2@uoregon.edu</pre>
+</div></div><h3 id="How-To:TrackingSubmittedJobStatus-KeyOptions:">Key Options:</h3><ol start="1"><li><p><code>--mail-type</code><strong>:</strong></p><ul><li><p>Specifies the types of job events for which you want notifications. Common values include:</p><ul><li><p><code>BEGIN</code>: Notify when the job starts.</p></li><li><p><code>END</code>: Notify when the job completes.</p></li><li><p><code>FAIL</code>: Notify if the job fails.</p></li></ul></li></ul><p>You can use multiple types, separated by commas (As seen in the above example)</p></li><li><p><code>--mail-user</code><strong>:</strong></p><ul><li><p>Defines the email address to receive the notifications. Enter your <code>&lt;duckID&gt;@uoregon</code> email. </p></li></ul></li></ol><h2 id="How-To:TrackingSubmittedJobStatus-WhyUse#SBATCH--mail-typeand#SBATCH--mail-useroverwatch">Why Use <code>#SBATCH --mail-type</code> and <code>#SBATCH --mail-user</code> over <code>watch</code></h2><h3 id="How-To:TrackingSubmittedJobStatus-1.Convenience">1. <strong>Convenience</strong></h3><ul><li><p>Instead of frequently running <code>squeue</code> to check job statuses, email notifications provide updates directly to your inbox. This saves time and reduces the need for constant monitoring.</p></li></ul><h3 id="How-To:TrackingSubmittedJobStatus-2.Automation">2. <strong>Automation</strong></h3><ul><li><p>Notifications are sent automatically when specific events occur, such as job start (<code>BEGIN</code>), completion (<code>END</code>), or failure (<code>FAIL</code>). This ensures you never miss critical updates about your job.</p></li></ul><h3 id="How-To:TrackingSubmittedJobStatus-3.Efficiency">3. <strong>Efficiency</strong></h3><ul><li><p>Email notifications allow you to focus on other tasks while being informed about your job’s progress without manual intervention.</p></li></ul><h3 id="How-To:TrackingSubmittedJobStatus-4.Accessibility">4. <strong>Accessibility</strong></h3><ul><li><p>If you're away from your primary workstation, emails can be accessed on any device, ensuring you remain informed even when not actively logged into the cluster.</p></li></ul><hr/><h2 id="How-To:TrackingSubmittedJobStatus-KeyTakeaway:">Key Takeaway: </h2><p>Running commands such as <code>watch</code> in combination with <code>squeue</code> every two seconds can significantly impact the clusters performance. This constant querying generates unnecessary computational and network load, reducing the efficiency of resource allocation and potentially delaying job scheduling for all users. Please, if you would like to track your jobs status, utilize SLURM’s email notifications with <code>#SBATCH --mail-type</code> and <code>#SBATCH --mail-user</code>. That is what is made to do <img class="emoticon emoticon-smile" data-emoji-id="1f642" data-emoji-shortname=":slight_smile:" data-emoji-fallback="🙂" src="https://hpcrcf.atlassian.net/wiki/s/673723061/6452/78df15ad8f909ed08199d21c49a7fd894fb13b42/_/images/icons/emoticons/smile.png" width="16" height="16" data-emoticon-name="smile" alt="(smile)" /> </p><h2 id="How-To:TrackingSubmittedJobStatus-Relatedarticles"><img class="emoticon emoticon-blue-star" data-emoji-id="1f4cb" data-emoji-shortname=":clipboard:" data-emoji-fallback="\uD83D\uDCCB" src="https://hpcrcf.atlassian.net/wiki/s/673723061/6452/78df15ad8f909ed08199d21c49a7fd894fb13b42/_/images/icons/emoticons/72/1f4cb.png" width="16" height="16" data-emoticon-name="blue-star" alt="(blue star)" /> Related articles</h2><p></p>
+
+
+
+
+
+
+
+
+
+
+
+    
+    <ul class="content-by-label">
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="3037134854" data-linked-resource-id="3037134854" data-linked-resource-type="page" data-linked-resource-version="8" href="/wiki/spaces/TW/pages/3037134854/How-to+Sharing+exporting+conda+environments">How-to: Sharing/exporting conda environments</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756536" data-linked-resource-id="2755756536" data-linked-resource-type="page" data-linked-resource-version="4" href="/wiki/spaces/TW/pages/2755756536/How-to+Start+an+Interactive+Job">How-to Start an Interactive Job</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="3273261059" data-linked-resource-id="3273261059" data-linked-resource-type="page" data-linked-resource-version="2" href="/wiki/spaces/TW/pages/3273261059/How-To+Running+Alphafold3+on+Talapas">How-To: Running Alphafold3 on Talapas</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757302" data-linked-resource-id="2755757302" data-linked-resource-type="page" data-linked-resource-version="6" href="/wiki/spaces/TW/pages/2755757302/How-to+Install+Globus+CLI">How-to: Install Globus CLI</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757104" data-linked-resource-id="2755757104" data-linked-resource-type="page" data-linked-resource-version="6" href="/wiki/spaces/TW/pages/2755757104/How-to+Create+a+Globus+Guest+Collection">How-to: Create a Globus Guest Collection</a>
+                        
+                        
+                    </div>
+    </li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-to Submit a GPU Job</title></head>
+<body>
+<h1>How-to Submit a GPU Job</h1>
+<p><style>[data-colorid=ooftrsw8gi]{color:#23282b} html[data-color-mode=dark] [data-colorid=ooftrsw8gi]{color:#d4d9dc}[data-colorid=mxxb4dymdw]{color:#23282b} html[data-color-mode=dark] [data-colorid=mxxb4dymdw]{color:#d4d9dc}[data-colorid=uk9bvxtwi8]{color:#23282b} html[data-color-mode=dark] [data-colorid=uk9bvxtwi8]{color:#d4d9dc}[data-colorid=wbmu7b5zsa]{color:#23282b} html[data-color-mode=dark] [data-colorid=wbmu7b5zsa]{color:#d4d9dc}[data-colorid=lhn2usofh8]{color:#23282b} html[data-color-mode=dark] [data-colorid=lhn2usofh8]{color:#d4d9dc}[data-colorid=vj6se20n1a]{color:#23282b} html[data-color-mode=dark] [data-colorid=vj6se20n1a]{color:#d4d9dc}[data-colorid=uayw3kwr5r]{color:#23282b} html[data-color-mode=dark] [data-colorid=uayw3kwr5r]{color:#d4d9dc}</style>Step-by-step guide</p><p /><ol><li>Specify a partition containing GPU equipped compute nodes.</li><li>Reserve some number of GPUs for your job using the SLURM gres option.</li><li>(optional) Communicate the GPU ordinal to your executable using the SLURM_JOB_GPU variable.&nbsp;</li></ol><p>Most of the GPU equipped compute nodes on Talapas have 4 GPUs per node (see <a href="https://hpcrcf.atlassian.net/wiki/spaces/TCP/pages/6763193/Machine+Specifications" data-linked-resource-id="6763193" data-linked-resource-version="8" data-linked-resource-type="page">Machine Specifications</a>). Suppose we only needed one GPU for our simulation, then our job script may take the (new) form</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash
+#SBATCH --job-name=GPUjob     ### Job Name
+#SBATCH --partition=gpu       ### Similar to a queue in PBS
+#SBATCH --time=1-00:00:00     ### Wall clock time limit in Days-HH:MM:SS
+#SBATCH --nodes=1             ### Node count required for the job
+#SBATCH --ntasks-per-node=1   ### Nuber of tasks to be launched per Node
+#SBATCH --gpus=1              ### General REServation of gpu:number of gpus
+#SBATCH --account=&lt;myPIRG&gt;    ### Account used for job submission
+
+my_executable $SLURM_JOB_GPUS</pre>
+</div></div><p><span data-colorid="uayw3kwr5r">In this example, the program <code>my_executable</code> expects the GPU ordinal as an input. We use of the variable <code>SLURM_JOB_GPUS</code> to pass that information from SLURM without knowing apriori which GPU I will run on. </span></p><p><span data-colorid="mxxb4dymdw"><code>SLURM_JOB_GPUS</code> is a list of the ordinal indexes of the gpus assigned to my job by slurm. With the request of a single GPU, this variable will store a single numeral from 0 to 3 (we have 4 GPUs on each node). If I wanted to use two GPUs, I would change <code>gres=gpu:1</code> to <code>gres=gpu:2</code>, and then <code>SLURM_JOB_GPUS</code> would store a list of the form 0,1 (for example).</span></p><p><span data-colorid="vj6se20n1a">NOTE:&nbsp; The <code>SLURM_JOB_GPUS</code> variable is not set when using <code>srun</code>. The variable <code>GPU_DEVICE_ORDINAL</code> is set when using <code>srun</code> or <code>sbatch</code> and can be used instead.</span></p><p class="auto-cursor-target">There is also an old form that is similar.&nbsp; For most purposes, the new form is what you should use.&nbsp; Note, however, that with the new form, it's very important to specify&nbsp;'--nodes=1' if you need all of the GPUs to be allocated on a single node.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash
+#SBATCH --job-name=GPUjob     ### Job Name
+#SBATCH --partition=gpu       ### Similar to a queue in PBS
+#SBATCH --time=1-00:00:00     ### Wall clock time limit in Days-HH:MM:SS
+#SBATCH --nodes=1             ### Node count required for the job
+#SBATCH --ntasks-per-node=1   ### Nuber of tasks to be launched per Node
+#SBATCH --gres=gpu:1          ### General REServation of gpu:number of gpus
+#SBATCH --account=&lt;myPIRG&gt;    ### Account used for job submission
+
+my_executable $SLURM_JOB_GPUS</pre>
+</div></div><p><br /></p><h1 id="How-toSubmitaGPUJob-GPUtypes"><span data-colorid="ooftrsw8gi" class="auto-cursor-target">GPU types</span></h1><p><span data-colorid="wbmu7b5zsa" class="auto-cursor-target">Currently, the 'gpu' and 'longgpu' partitions contain only NVidia K80 GPUs.&nbsp; Thus, you don't need to explicitly specify a GPU type.&nbsp; Similarly, most other partitions contain only one kind of GPU.</span></p><p><span data-colorid="uk9bvxtwi8" class="auto-cursor-target">The notable exception is the 'preempt' partition, which contains most Talapas nodes.&nbsp; The easiest way to see the available types is by running the command '/packages/racs/bin/slurm-show-gpus'.</span></p><p><span data-colorid="lhn2usofh8" class="auto-cursor-target">Alternatively, you can use node features (with the '--constraint' flag) to limit the possibilities.&nbsp; See '/packages/racs/bin/slurm-show-features'.</span></p><h2 id="How-toSubmitaGPUJob-Relatedarticles">Related articles</h2><p /><p>
+
+
+
+
+
+
+
+
+
+
+
+
+    </p><div class="content-by-label macro-blank-experience ">
+                    <h5>Filter by label</h5>
+                <p>
+            There are no items with the selected labels at this time.
+                    </p>
+    </div>
+<p /><p><br /></p><p><br /></p>
+</body>
+</html>

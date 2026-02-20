@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Software: SAS</title></head>
+<body>
+<h1>Software: SAS</h1>
+<p><style>[data-colorid=e40pclhrzx]{color:#222222} html[data-color-mode=dark] [data-colorid=e40pclhrzx]{color:#dddddd}[data-colorid=qij09qnynu]{color:#222222} html[data-color-mode=dark] [data-colorid=qij09qnynu]{color:#dddddd}[data-colorid=bffav6yfk9]{color:#222222} html[data-color-mode=dark] [data-colorid=bffav6yfk9]{color:#dddddd}[data-colorid=w2a6pkf2xp]{color:#222222} html[data-color-mode=dark] [data-colorid=w2a6pkf2xp]{color:#dddddd}[data-colorid=fhcn0syxe0]{color:#222222} html[data-color-mode=dark] [data-colorid=fhcn0syxe0]{color:#dddddd}[data-colorid=j89mjawn5c]{color:#222222} html[data-color-mode=dark] [data-colorid=j89mjawn5c]{color:#dddddd}[data-colorid=ktfzepbgf2]{color:#222222} html[data-color-mode=dark] [data-colorid=ktfzepbgf2]{color:#dddddd}[data-colorid=lmbibmxo5g]{color:#222222} html[data-color-mode=dark] [data-colorid=lmbibmxo5g]{color:#dddddd}[data-colorid=d0k3bnmcn2]{color:#222222} html[data-color-mode=dark] [data-colorid=d0k3bnmcn2]{color:#dddddd}[data-colorid=ftsrrasc6s]{color:#222222} html[data-color-mode=dark] [data-colorid=ftsrrasc6s]{color:#dddddd}</style><span data-colorid="d0k3bnmcn2">SAS is a software suite that can mine, alter, manage and retrieve data from a variety of sources and perform statistical analysis on it.</span></p><h1 id="Software:SAS-Commands"><span data-colorid="ktfzepbgf2">Commands</span></h1><p><span data-colorid="lmbibmxo5g">The&nbsp;<code>sas</code> command is used to run SAS.</span></p><h1 id="Software:SAS-LocalDetails"><span data-colorid="fhcn0syxe0">Local Details</span></h1><p><span data-colorid="j89mjawn5c"><strong>Base SAS</strong> is available, providing the command-line&nbsp;<code>sas</code> program.</span></p><p><span data-colorid="qij09qnynu">The GUI version of SAS is not currently available&ndash;run&nbsp;this on your workstation if needed.&nbsp; Note that if you invoke&nbsp;<code>sas</code> with no filename arguments, it will try and fail to invoke the GUI version.&nbsp; To avoid this, always specify a filename argument and/or the&nbsp;<code>--nodms</code> option.</span></p><p><code>sas</code> is a single-core program.</p><h1 id="Software:SAS-Documentation"><span data-colorid="ftsrrasc6s">Documentation</span></h1><p><span data-colorid="bffav6yfk9"><a class="external-link" href="http://support.sas.com/documentation/cdl/en/hostunx/63053/HTML/default/viewer.htm" rel="nofollow">SAS Unix Guide</a> &ndash;&nbsp;<a class="external-link" href="https://en.wikipedia.org/wiki/SAS_(software)" rel="nofollow">Wikipedia</a></span></p><h1 id="Software:SAS-UsageExamples"><span data-colorid="w2a6pkf2xp">Usage Examples</span></h1><h2 id="Software:SAS-HelloWorld"><span data-colorid="e40pclhrzx">Hello World</span></h2><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Emacs" data-theme="Emacs">$ module load SAS
+
+$ cat helloworld.sas
+/* Print Hello World */
+data _null_;
+   put &quot;Hello, World!&quot;;
+run;
+
+$ sas helloworld.sas
+
+$ ls
+helloworld.log  helloworld.sas
+
+$ less helloworld.log
+1   The SAS System                 09:44 Thursday, November 9, 2017
+
+NOTE: Copyright (c) 2002-2010 by SAS Institute Inc., Cary, NC, USA. 
+NOTE: SAS (r) Proprietary Software 9.3 (TS1M1) 
+      Licensed to UNIVERSITY OF OREGON - SFA T&amp;R, Site 70055064.
+.
+.
+.
+Hello, World!
+NOTE: DATA statement used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.00 seconds
+</pre>
+</div></div><h2 class="auto-cursor-target" id="Software:SAS-SimpleStatisticsandPlot">Simple Statistics and Plot</h2><p class="auto-cursor-target">Given input file&nbsp;<code>example-1.sas</code></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>example-1.sas</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sass; gutter: false; theme: Emacs" data-theme="Emacs">DATA CLASS;
+     INPUT NAME $ 1-8 SEX $ 10 AGE 12-13 HEIGHT 15-16 WEIGHT 18-22;
+CARDS;
+JOHN     M 12 59  99.5
+JAMES    M 12 57  83.0
+ALFRED   M 14 69 112.5
+ALICE    F 13 56  84.0
+PROC MEANS;
+     VAR AGE HEIGHT WEIGHT;
+PROC PLOT;
+     PLOT WEIGHT*HEIGHT;
+ENDSAS;
+;</pre>
+</div></div><p class="auto-cursor-target">running this command</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Emacs" data-theme="Emacs">sas example-1.sas</pre>
+</div></div><p class="auto-cursor-target">will produce a log file example-1.log and output file example-1.lst</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Emacs" data-theme="Emacs">                                                           The SAS System                     15:17 Wednesday, November 29, 2017   1
+
+                                                        The MEANS Procedure
+
+                           Variable    N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------------------
+                           AGE         4      12.7500000       0.9574271      12.0000000      14.0000000
+                           HEIGHT      4      60.2500000       5.9651767      56.0000000      69.0000000
+                           WEIGHT      4      94.7500000      14.0386372      83.0000000     112.5000000
+                           -----------------------------------------------------------------------------
+
+
+                                                           The SAS System                     15:17 Wednesday, November 29, 2017   2
+
+                                     Plot of WEIGHT*HEIGHT.  Legend: A = 1 obs, B = 2 obs, etc.
+
+    115 +
+        |
+        |
+        |                                                                                                                       A
+        |
+        |
+        |
+    110 +
+        |
+        |
+        |
+        |
+        |
+        |
+    105 +
+        |
+        |
+ WEIGHT |
+        |
+        |
+        |
+    100 +
+        |                             A
+        |
+        |
+        |
+        |
+        |
+     95 +
+        |
+        |
+        |
+        |
+        |
+        |
+     90 +
+        |
+        |
+        |
+        |
+        |
+        |
+     85 +
+        |  A
+        |
+        |           A
+        |
+        |
+        |
+     80 +
+        ---+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--
+          56       57       58       59       60       61       62       63       64       65       66       67       68       69
+
+                                                                   HEIGHT</pre>
+</div></div>
+</body>
+</html>

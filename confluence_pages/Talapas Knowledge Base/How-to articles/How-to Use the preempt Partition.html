@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-to Use the preempt Partition</title></head>
+<body>
+<h1>How-to Use the preempt Partition</h1>
+<p>Talapas has a special SLURM partition (queue) named <code>preempt</code> that provides low-priority access to almost every compute node in the cluster–even compute nodes that you normally wouldn't have permission to use (<em>e.g.</em>, because they're condo nodes owned by a lab).  If you're able to use this partition for your job, it might be scheduled for execution far sooner than it would be on one of the ordinary queues.</p><p><strong>There is a catch, though.</strong>  A job submitted to <code>preempt</code> will only be scheduled on an otherwise-idle resource, and even after the job is started, if the resource is needed by any other (non-<code>preempt</code>) job, the <code>preempt</code> job will be <em>immediately killed</em>.</p><p>The good news is that the cluster virtually always has some free resources, so your <code>preempt</code> job will often be scheduled immediately, or quite soon.</p><p>Be aware that the current Talapas default is not to requeue preempted jobs.  If you want to your job to requeue, use the flag below.  In the worst case with requeueing enabled, this might happen several times, but eventually your job will be run to completion.  You might find this requeueing confusing.</p><p>An additional limitation is that jobs in <code>preempt</code> are currently <strong>limited to seven days</strong>.</p><h1 id="How-toUsethepreemptPartition-Submission">Submission</h1><p>Submitting a job to the <code>preempt</code> partition is largely the same as submitting it to any other queue.  As above, if you want your job to be automatically requeued, you'll need to include this option</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">#SBATCH --requeue</pre>
+</div></div><p>either in your batch script or on the <code>sbatch</code> command line.  If you don't do this, your job will not be re-run if it's preempted.</p><p>In order to make your job &quot;requeue-friendly&quot;, you might need to have your script delete leftover files from the initial run, and perhaps take other actions that you might normally perform to reset for the repeated invocation.</p><p>(There is an environment variable <code>SLURM_RESTART_COUNT</code> that will be set for requeued runs, though you'll almost never need to notice this in your job.)</p><p>The default time limit for submitted jobs is seven days and the default memory is about 4200MB (same as the compu<code>te</code> partition).  However, because all of the compute nodes are available for scheduling, you can request any combination of resources that can be satisfied by any of our compute nodes.  So, for example, you could request 800GB of memory–this would result in the job being run on one of our &quot;fat&quot; nodes, since only those nodes have that much memory.  Similarly, you could request one or more GPUs, which would cause the job to be scheduled only on a node that had GPUs.  As always, the fewer resources you request, the sooner your job is likely to run.</p><h1 id="How-toUsethepreemptPartition-Strategy">Strategy</h1><p>Because preempt jobs will be killed as needed, it's worth thinking about how to reduce the probability that this will happen to your job.  Using a smaller CPU core count might help.  Intuitively, this makes it less likely that the CPUs your job is using will get &quot;unlucky&quot;.  This somewhat depends on how core count affects your job's run time.  If the choice is between a job that uses two CPUs for eight hours or eight CPUs for two hours, the chances of being preempted might be quite similar.  Usually jobs aren't perfectly parallelized, though, so reducing CPU count could be a win.</p><p><strong>Multi-node MPI jobs</strong> are a distinct case.  There is often a choice between using whole nodes versus allowing SLURM to place them wherever is expedient.  Although the latter option is attractive for other reasons, empirically, it seems to increase the chances of preemption.  As a conjecture, this might be because some tasks are placed on the popular club partitions (e.g., 'compute').  Because small jobs are submitted to these partitions frequently, there is a higher chance that one will collide with the preempt job.  And the loss of even a single task (CPU) usually results in a crash of the entire MPI job.</p><p>See <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756676/How-to+Submit+a+MPI+Job" data-linked-resource-id="2755756676" data-linked-resource-version="14" data-linked-resource-type="page">How-to Submit a MPI Job</a> for additional information.</p><h2 id="How-toUsethepreemptPartition-Relatedarticles">Related articles</h2><p></p><p>
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="content-by-label macro-blank-experience ">
+                    <h5>Filter by label</h5>
+                <p>
+            There are no items with the selected labels at this time.
+                    </p>
+    </div>
+</p><p><br/></p><p><br/></p>
+</body>
+</html>

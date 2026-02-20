@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-to run MATLAB</title></head>
+<body>
+<h1>How-to run MATLAB</h1>
+<p>This article gives a 3 simple examples showing how to run MATLAB on Talapas.</p><h2 id="How-torunMATLAB-Versions">Versions</h2><p>We have several versions available, to view run, <code>module available matlab</code></p><h2 id="How-torunMATLAB-TalapasDesktop">Talapas Desktop</h2><ol><li><p>Access Open OnDemand, <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757670/Open+OnDemand" data-linked-resource-id="2755757670" data-linked-resource-version="7" data-linked-resource-type="page">Open OnDemand</a> </p></li><li><p>In the top ribbon, select the ‘Interactive Apps' dropdown menu. Choose ‘Talapas Desktop'.</p></li><li><p>Enter account and job resource information. Once an allocation is granted, click 'Launch noVNC in New Tab'.</p></li><li><p>In the top ribbon of the Talapas Desktop, select Applications, Education, MATLAB. This will launch the MATLAB R2018b GUI.</p></li></ol><h2 id="How-torunMATLAB-Interactive">Interactive</h2><ol><li><p>ssh onto a talapas login node, <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756485/How+to+Login+to+Talapas" data-linked-resource-id="2755756485" data-linked-resource-version="9" data-linked-resource-type="page">How-to Log Into Talapas</a> </p></li><li><p>Start an interactive job, <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756536/How-to+Start+an+Interactive+Job" data-linked-resource-id="2755756536" data-linked-resource-version="4" data-linked-resource-type="page">How-to Start an Interactive Job</a> </p></li><li><p>Once on the allocated node enter, </p></li></ol><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ module load matlab
+$ matlab</pre>
+</div></div><h2 id="How-torunMATLAB-Batch">Batch</h2><p>For longer running non-interactive use cases call matlab in batch. Create the file matlab-job.srun. In the file, add the desired slurm declarations, load the matlab module, call the application.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash
+
+#SBATCH --account=&lt;pirg-name&gt;
+#SBATCH --job-name=matlab-job
+#SBATCH --output=matlab-job.out
+#SBATCH --error=matlab-job.err
+
+module load matlab
+
+matlab -nodisplay &lt; matlab-file.m</pre>
+</div></div><h2 id="How-torunMATLAB-Submitthejob">Submit the job</h2><p>Use the sbatch command to submit the job.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">$ sbatch matlab-job.srun</pre>
+</div></div><p><br/></p><h2 id="How-torunMATLAB-Relatedarticles">Related articles</h2><p></p>
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="content-by-label macro-blank-experience ">
+                    <h5>Filter by label</h5>
+                <p>
+            There are no items with the selected labels at this time.
+                    </p>
+    </div>
+<p><br/></p><p><br/></p><p><br/></p>
+</body>
+</html>

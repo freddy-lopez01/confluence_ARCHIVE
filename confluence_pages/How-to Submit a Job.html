@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-to Submit a Job</title></head>
+<body>
+<h1>How-to Submit a Job</h1>
+<p>You may be wondering why you can't simply run your applications in the same way that you do on your laptop or desktop. First, as a shared resource we need a method of coordinating the work of many researchers simultaneously so that users aren't stepping on each others' toes.</p><p>Second, when you first log into Talapas you will be connected to one of our &quot;login nodes&quot;. These nodes are essentially a lobby in which users can do file management, write scripts, and submit jobs. </p><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>login nodes are not an appropriate place to run applications or conduct simulations. </p><p>A good rule of thumb is: If it takes more than one second to complete, it's not appropriate for a login node.</p></div></div><p> Instead, these tasks should be conducted on a &quot;compute node.&quot; These are purpose-built for running intensive computations and can only be accessed via the <a class="external-link" href="https://slurm.schedmd.com/" rel="nofollow">Slurm</a> job scheduler. Slurm will ensure that the compute nodes are allocated in a fair and equitable manner that prevents resource conflicts. The primary method by which you will run simulations on Talapas will be to &quot;submit a job.&quot;</p><h1 id="How-toSubmitaJob-ComponentsofajobSlurmjobscript">Components of a job Slurm job script</h1><p><strong>The Shell</strong></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash</pre>
+</div></div><p><strong>Slurm resource requests</strong></p><p>See Slurm <a class="external-link" href="https://slurm.schedmd.com/sbatch.html" rel="nofollow">sbatch</a> documentation for more information.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">#SBATCH --account=&lt;myPIRG&gt;
+#SBATCH --job-name=HiWorld
+#SBATCH --output=Hi.out
+#SBATCH --error=Hi.err
+#SBATCH --partition=computelong
+#SBATCH --time=0-00:01:00
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem-per-cpu=500M</pre>
+</div></div><p><strong>Program dependencies</strong></p><p>Load all software your job requires, for example python</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">module load python3/3.11.4</pre>
+</div></div><p><strong>Call the program or job steps</strong></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">./a.out</pre>
+</div></div><h1 id="How-toSubmitaJob-Slurmjobscript">Slurm job script</h1><p>Example of a job script:</p><p><strong>hello.sbatch</strong></p><ol start="1"><li><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash
+
+#SBATCH --account=&lt;myPIRG&gt;
+#SBATCH --job-name=hiworld
+#SBATCH --output=hi.out
+#SBATCH --error=hi.err
+#SBATCH --partition=compute
+#SBATCH --time=0-00:01:00
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem-per-cpu=500M
+
+module load python3/3.11.4
+
+./a.out</pre>
+</div></div><p>Above we see the contents of our SLURM script (aka job script) called <code>hello.sbatch</code>(script name and suffix is arbitrary–use whatever name you like).  Notice that the script begins with <code>#!/bin/bash</code>. This line tells Linux which shell interpreter to use when executing the script. We used <code>bash</code> (the Bourne Again Shell) and it's by far the most common choice.<br/><br/>Next, we see a collection of specially formatted comments, each beginning with <code>#SBATCH</code> followed by option definitions.  These are used by the <code>sbatch</code> command to set job options. This allows us to describe our job to the scheduler and ensure that we reserve the appropriate resources (cores, memory, time) for an appropriate amount of time.</p></li></ol><h1 id="How-toSubmitaJob-Submityourjob">Submit your job</h1><p>o the scheduler using the <code>sbatch</code> command.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence">$ sbatch hello.sbatch
+Submitted batch job 20190</pre>
+</div></div><p>The job has been submitted and is assigned the job number 20190 which will serve as its primary identifier.</p><h1 id="How-toSubmitaJob-Checkjobstatus">Check job status</h1><p>Use the <code>squeue </code>command.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence">$ squeue
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+             20190 computelo  HiWorld   duckID CG       1:09      1 n074
+             ...</pre>
+</div></div><p>Here we see that our job, number 20190, is in the CG (completing state). Jobs in the system may be R (running) or PD (pending ). </p><p>Jobs are pending when there are insufficient resources available to accommodate the request as specified in the job script. </p><p>To view only your jobs:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ squeue -u duckid</pre>
+</div></div><p>If necessary, cancel your job using the <code>scancel </code>command followed by the job number of the job you wish to cancel.</p><ol start="1"><li><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence">$ scancel 20190</pre>
+</div></div></li></ol><h2 id="How-toSubmitaJob-Relatedarticles">Related articles</h2><p></p>
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="content-by-label macro-blank-experience ">
+                    <h5>Filter by label</h5>
+                <p>
+            There are no items with the selected labels at this time.
+                    </p>
+    </div>
+<p><br/></p><p><br/></p><p><br/></p>
+</body>
+</html>

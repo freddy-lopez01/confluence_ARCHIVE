@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Dropbox access using rclone</title></head>
+<body>
+<h1>Dropbox access using rclone</h1>
+<style type='text/css'>/*<![CDATA[*/
+div.rbtoc1771547281744 {padding: 0px;}
+div.rbtoc1771547281744 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1771547281744 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1771547281744'>
+<ul class='toc-indentation'>
+<li><a href='#Dropboxaccessusingrclone-CreateUODropboxaccount'>Create UO Dropbox account</a></li>
+<li><a href='#Dropboxaccessusingrclone-SetupaDropboxapp'>Setup a Dropbox app</a></li>
+<li><a href='#Dropboxaccessusingrclone-Run‘rcloneconfig’onaloginnode'>Run ‘rclone config’ on a login node</a></li>
+<li><a href='#Dropboxaccessusingrclone-Run‘rcloneauthorize’onyourlocalmachine'>Run ‘rclone authorize’ on your local machine</a>
+<ul class='toc-indentation'>
+<li><a href='#Dropboxaccessusingrclone-Installrclone1.52.2onyourlocalmachineifnotalreadyinstalled'>Install rclone 1.52.2 on your local machine if not already installed</a></li>
+<li><a href='#Dropboxaccessusingrclone-Runrcloneauthorizeonyourlocalmachine'>Run rclone authorize on your local machine</a></li>
+</ul>
+</li>
+<li><a href='#Dropboxaccessusingrclone-Finish‘rcloneconfig’ontheloginnode'>Finish ‘rclone config’ on the login node</a></li>
+<li><a href='#Dropboxaccessusingrclone-Runrclone'>Run rclone</a></li>
+<li><a href='#Dropboxaccessusingrclone-Re-authenticaterclone'>Re-authenticate rclone</a></li>
+</ul>
+</div><p>Dropbox can be accessed for browsing and data transfers from Talapas login nodes using the process described below. The following steps configures an rclone remote connection to your Dropbox account.</p><h3 id="Dropboxaccessusingrclone-CreateUODropboxaccount">Create UO Dropbox account</h3><p>If you do not already have a UO affiliated Dropbox account, follow the instructions in the IS Knowledge Base article to setup your Dropbox account.</p><p><a class="external-link" href="https://service.uoregon.edu/TDClient/2030/Portal/KB/ArticleDet?ID=102716" rel="nofollow">https://service.uoregon.edu/TDClient/2030/Portal/KB/ArticleDet?ID=102716</a></p><h3 id="Dropboxaccessusingrclone-SetupaDropboxapp">Setup a Dropbox app</h3><p>Follow <em>only</em> the instructions in the section “Get your own Dropbox App ID” in the IS Knowledge Base article to create a Dropbox app.</p><p><a class="external-link" href="https://service.uoregon.edu/TDClient/2030/Portal/KB/ArticleDet?ID=111417" rel="nofollow">https://service.uoregon.edu/TDClient/2030/Portal/KB/ArticleDet?ID=111417</a></p><p>Rclone will use your Dropbox app id credentials to authenticate to your Dropbox account when configuring the remote connection. </p><p>Ensure your Dropbox app has the permissions below. This can be edited under the Permissions tab of your Dropbox App.</p><ul><li><p>‘files.content.read’</p></li><li><p>‘files.content.write’</p></li></ul><p /><p>The example below configures an rclone remote location named dbx-remote. Your rclone remote name can be anything (descriptive is probably better). It will be used as a command line argument to rclone and does not need to be the same as your Dropbox app name.  </p><p>Substitute &lt;app-key&gt; and &lt;app-secret&gt; for your own Dropbox app key and secret.</p><h3 id="Dropboxaccessusingrclone-Run‘rcloneconfig’onaloginnode">Run ‘rclone config’ on a login node</h3><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ module load rclone/1.52.2
+$ rclone config
+2020/08/05 12:01:58 NOTICE: Config file &quot;~/.config/rclone/rclone.conf&quot; not found - using defaults
+No remotes found - make a new one
+n) New remote
+s) Set configuration password
+q) Quit config
+n/s/q&gt; n
+name&gt; dbx-remote
+Type of storage to configure.
+Enter a string value. Press Enter for the default (&quot;&quot;).
+Choose a number from below, or type in your own value
+ 1 / 1Fichier
+   \ &quot;fichier&quot;
+ 2 / Alias for an existing remote
+   \ &quot;alias&quot;
+ 3 / Amazon Drive
+   \ &quot;amazon cloud drive&quot;
+ 4 / Amazon S3 Compliant Storage Provider (AWS, Alibaba, Ceph, Digital Ocean, Dreamhost, IBM COS, Minio, etc)
+   \ &quot;s3&quot;
+ 5 / Backblaze B2
+   \ &quot;b2&quot;
+ 6 / Box
+   \ &quot;box&quot;
+ 7 / Cache a remote
+   \ &quot;cache&quot;
+ 8 / Citrix Sharefile
+   \ &quot;sharefile&quot;
+ 9 / Dropbox
+   \ &quot;dropbox&quot;
+...
+Storage&gt; 9
+** See help for dropbox backend at: https://rclone.org/dropbox/ **
+
+Dropbox App Client Id
+Leave blank normally.
+Enter a string value. Press Enter for the default (&quot;&quot;).
+client_id&gt; &lt;app-key&gt;
+Dropbox App Client Secret
+Leave blank normally.
+Enter a string value. Press Enter for the default (&quot;&quot;).
+client_secret&gt; &lt;app-secret&gt;
+Edit advanced config? (y/n)
+y) Yes
+n) No (default)
+y/n&gt; n
+Remote config
+Make sure your Redirect URL is set to &quot;http://localhost:53682/&quot; in your custom config.
+Use auto config?
+ * Say Y if not sure
+ * Say N if you are working on a remote or headless machine
+y) Yes (default)
+n) No
+y/n&gt; n
+For this to work, you will need rclone available on a machine that has
+a web browser available.
+
+For more help and alternate methods see: https://rclone.org/remote_setup/
+
+Execute the following on the machine with the web browser (same rclone
+version recommended):
+
+	rclone authorize &quot;dropbox&quot; -- &quot;&lt;app-key&gt;&quot; &quot;&lt;app-secret&gt;&quot;
+
+Then paste the result below:
+result&gt; </pre>
+</div></div><p>Copy the rclone authorize line.</p><h3 id="Dropboxaccessusingrclone-Run‘rcloneauthorize’onyourlocalmachine">Run ‘rclone authorize’ on your local machine</h3><p>Running this step on your local machine is required since Talapas login nodes do not run web browsers. </p><h4 id="Dropboxaccessusingrclone-Installrclone1.52.2onyourlocalmachineifnotalreadyinstalled">Install rclone 1.52.2 on your local machine if not already installed </h4><p>For example, to install on Linux or Mac run:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ curl https://rclone.org/install.sh | sudo bash
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  4436  100  4436    0     0   5783      0 --:--:-- --:--:-- --:--:--  5776Password:
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100    15  100    15    0     0     10      0  0:00:01  0:00:01 --:--:--    10
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 16.1M  100 16.1M    0     0  2267k      0  0:00:07  0:00:07 --:--:-- 3028k
+Archive:  rclone-current-osx-amd64.zip
+   creating: tmp_unzip_dir_for_rclone/rclone-v1.52.2-osx-amd64/
+ extracting: tmp_unzip_dir_for_rclone/rclone-v1.52.2-osx-amd64/git-log.txt  [empty]
+  inflating: tmp_unzip_dir_for_rclone/rclone-v1.52.2-osx-amd64/rclone  [binary]
+  inflating: tmp_unzip_dir_for_rclone/rclone-v1.52.2-osx-amd64/rclone.1  [text]
+  inflating: tmp_unzip_dir_for_rclone/rclone-v1.52.2-osx-amd64/README.html  [text]
+  inflating: tmp_unzip_dir_for_rclone/rclone-v1.52.2-osx-amd64/README.txt  [text]
+
+rclone v1.52.2 has successfully installed.
+Now run &quot;rclone config&quot; for setup. Check https://rclone.org/docs/ for more details.
+
+$ rclone --version
+rclone v1.52.2</pre>
+</div></div><h4 id="Dropboxaccessusingrclone-Runrcloneauthorizeonyourlocalmachine">Run rclone authorize on your local machine</h4><p>On your local machine, paste the rclone authorize line you copied from the rclone config step on login node. </p><p>This will trigger your browser to open a tab requesting approval for rclone to connect to Dropbox, click ‘Allow’. Copy the code provided in the output of rclone authorize and return to the Talapas login node.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone authorize &quot;dropbox&quot; -- &quot;&lt;app-key&gt;&quot; &quot;&lt;app-secret&gt;&quot;
+2020/08/05 12:09:50 NOTICE: Config file &quot;~/.config/rclone/rclone.conf&quot; not found - using defaults
+Make sure your Redirect URL is set to &quot;http://localhost:53682/&quot; in your custom config.
+If your browser doesn&#39;t open automatically go to the following link: http://127.0.0.1:53682/auth?state=redacted
+Log in and authorize rclone for access
+Waiting for code...
+Got code
+Paste the following into your remote machine ---&gt;
+{&quot;access_token&quot;:&quot;redacted&quot;,&quot;token_type&quot;:&quot;bearer&quot;,&quot;expiry&quot;:&quot;2020-08-05T16:10:21.28527-07:00&quot;}
+&lt;---End paste </pre>
+</div></div><h3 id="Dropboxaccessusingrclone-Finish‘rcloneconfig’ontheloginnode">Finish ‘rclone config’ on the login node</h3><p>On the login node, paste the code in the result field.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">...
+Then paste the result below:
+result&gt; {&quot;access_token&quot;:&quot;redacted&quot;,&quot;token_type&quot;:&quot;bearer&quot;,&quot;expiry&quot;:&quot;2020-08-05T16:10:21.28527-07:00&quot;}
+--------------------
+[dbx-remote]
+type = dropbox
+client_id = &lt;app-key&gt;
+client_secret = &lt;app-secret&gt;
+token = {&quot;access_token&quot;:&quot;redacted&quot;,&quot;token_type&quot;:&quot;bearer&quot;,&quot;expiry&quot;:&quot;2020-08-05T16:10:21.28527-07:00&quot;}
+--------------------
+y) Yes this is OK (default)
+e) Edit this remote
+d) Delete this remote
+y/e/d&gt; y
+Current remotes:
+
+Name                 Type
+====                 ====
+dbx-remote           dropbox
+
+e) Edit existing remote
+n) New remote
+d) Delete remote
+r) Rename remote
+c) Copy remote
+s) Set configuration password
+q) Quit config
+e/n/d/r/c/s/q&gt; q
+</pre>
+</div></div><p>The rclone remote configuration created is saved in <code>~/.config/rclone/rclone.conf</code></p><h3 id="Dropboxaccessusingrclone-Runrclone">Run rclone</h3><p>Documentation on rclone commands is available: <a class="external-link" href="https://rclone.org/commands/" rel="nofollow">https://rclone.org/commands/</a></p><p>List contents of your Dropbox</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone lsd dbx-remote:
+          -1 2020-08-06 10:13:47        -1 myFirstFolder
+$ rclone ls dbx-remote:
+      240 Get Started with Dropbox Paper.url
+  1102331 Get Started with Dropbox.pdf
+    11693 myFirstFolder/perfsonar-pschedule tests.rtf</pre>
+</div></div><p>Copy files</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone copy --help</pre>
+</div></div><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If you are familiar with <code>rsync</code>, rclone always works as if you had written a trailing / - meaning &quot;copy the contents of this directory&quot;. This applies to all commands and whether you are talking about the source or destination.</p></div></div><p>Copy the contents of a folder from Dropbox to Talapas in your current working directory. In this example the folder is ‘MyFirstFolder’ and contains the file ‘perfsonar-pscheduletests.rft’</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone copy dbx-remote:myFirstFolder .
+$ ls -l perfsonar-pscheduletests.rtf
+-rw-r--r-- 1 user group 11693 Jul 22 16:01 perfsonar-pscheduletests.rtf</pre>
+</div></div><p>Copy the contents of all Dropbox to Talapas</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone copy dbx-remote: /projects/pirg/shared</pre>
+</div></div><p>Copy a file from Talapas to Dropbox</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone copy ./hello.txt dbx-remote:myFirstFolder</pre>
+</div></div><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If you use the rclone sync command always run with --dry-run flag first! This command has the potential to delete data.</p></div></div><h3 id="Dropboxaccessusingrclone-Re-authenticaterclone">Re-authenticate rclone</h3><p>Rclone authentication to Dropbox expires after 4 hours and to continue you will need to reconnect. The process is similar to above as you’ll need to run rclone authorize on your local machine.</p><p>On the login node, note the expiration error below.  Run rclone config reconnect.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone lsd dbx-remote:
+2020/08/06 10:11:36 ERROR : : error listing: Post &quot;https://api.dropboxapi.com/2/files/list_folder&quot;: couldn&#39;t fetch token - maybe it has expired? - refresh with &quot;rclone config reconnect dbx-remote:&quot;: oauth2: token expired and refresh token is not set
+2020/08/06 10:11:36 Failed to lsd with 2 errors: last error was: Post &quot;https://api.dropboxapi.com/2/files/list_folder&quot;: couldn&#39;t fetch token - maybe it has expired? - refresh with &quot;rclone config reconnect dbx-remote:&quot;: oauth2: token expired and refresh token is not set
+$ 
+$ rclone config reconnect dbx-remote:
+Already have a token - refresh?
+y) Yes (default)
+n) No
+y/n&gt; y
+Make sure your Redirect URL is set to &quot;http://localhost:53682/&quot; in your custom config.
+Use auto config?
+ * Say Y if not sure
+ * Say N if you are working on a remote or headless machine
+y) Yes (default)
+n) No
+y/n&gt; n
+For this to work, you will need rclone available on a machine that has
+a web browser available.
+
+For more help and alternate methods see: https://rclone.org/remote_setup/
+
+Execute the following on the machine with the web browser (same rclone
+version recommended):
+
+	rclone authorize &quot;dropbox&quot; -- &quot;&lt;app-key&gt;&quot; &quot;&lt;app-secret&gt;&quot;
+
+Then paste the result below:
+result&gt;</pre>
+</div></div><p>On your local machine, run rclone authorize, click ‘Allow’ in your web browser to approve the connection  and copy the resulting code.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone authorize &quot;dropbox&quot; -- &quot;&lt;app-key&gt;&quot; &quot;&lt;app-secret&gt;&quot;
+Make sure your Redirect URL is set to &quot;http://localhost:53682/&quot; in your custom config.
+If your browser doesn&#39;t open automatically go to the following link: http://127.0.0.1:53682/auth?state=redacted
+Log in and authorize rclone for access
+Waiting for code...
+Got code
+Paste the following into your remote machine ---&gt;
+{&quot;access_token&quot;:&quot;redacted&quot;,&quot;token_type&quot;:&quot;bearer&quot;,&quot;expiry&quot;:&quot;2020-08-06T14:13:44.524022-07:00&quot;}
+&lt;---End paste</pre>
+</div></div><p>On the login node, paste the code and run rclone.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">...
+Then paste the result below:
+result&gt; {&quot;access_token&quot;:&quot;redacted&quot;,&quot;token_type&quot;:&quot;bearer&quot;,&quot;expiry&quot;:&quot;2020-08-06T14:13:44.524022-07:00&quot;}
+$
+$ rclone lsd dbx-remote:
+          -1 2020-08-06 10:13:47        -1 myFirstFolder</pre>
+</div></div>
+</body>
+</html>

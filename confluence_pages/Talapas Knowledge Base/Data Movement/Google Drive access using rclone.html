@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Google Drive access using rclone</title></head>
+<body>
+<h1>Google Drive access using rclone</h1>
+<style type='text/css'>/*<![CDATA[*/
+div.rbtoc1771547277191 {padding: 0px;}
+div.rbtoc1771547277191 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1771547277191 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1771547277191'>
+<ul class='toc-indentation'>
+<li><a href='#GoogleDriveaccessusingrclone-SetupaGoogleClientID(optional,butrecommended)'>Setup a Google Client ID (optional, but recommended)</a></li>
+<li><a href='#GoogleDriveaccessusingrclone-Run‘rcloneconfig’onaloginnode'>Run ‘rclone config’ on a login node</a></li>
+<li><a href='#GoogleDriveaccessusingrclone-Authorizerclonefromabrowseronyourlocalmachine'>Authorize rclone from a browser on your local machine</a></li>
+<li><a href='#GoogleDriveaccessusingrclone-Finish‘rcloneconfig’ontheloginnode'>Finish ‘rclone config’ on the login node</a></li>
+<li><a href='#GoogleDriveaccessusingrclone-Runrclone'>Run rclone</a></li>
+<li><a href='#GoogleDriveaccessusingrclone-Tokensandexpirations'>Tokens and expirations</a></li>
+</ul>
+</div><p>Google Drive can be accessed for browsing and data transfers from Talapas login nodes using the process described below. Follow the steps below to configure an rclone remote connection to your Google Drive account.</p><h3 id="GoogleDriveaccessusingrclone-SetupaGoogleClientID(optional,butrecommended)">Setup a Google Client ID (optional, but recommended)</h3><p>Google sets a global rate limit per client ID on the number of queries per second allowed. Rclone's default client ID is shared between <u>all</u> rclone users, therefore performance will likely suffer if using it instead of your own.</p><p>Follow the instructions to setup your Google client_id:</p><p><a class="external-link" href="https://rclone.org/drive/#making-your-own-client-id" rel="nofollow">https://rclone.org/drive/#making-your-own-client-id</a></p><p /><p>The example below configures an rclone remote named “gog-remote”. Your rclone remote can be named can be anything (descriptive is probably better). The name will be used as a command line argument to rclone only.  </p><p>Substitute &lt;my-client-id&gt; and &lt;my-secret&gt; for your own Google client ID and secret.</p><h3 id="GoogleDriveaccessusingrclone-Run‘rcloneconfig’onaloginnode">Run ‘rclone config’ on a login node</h3><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ module load rclone/1.52.2
+$ rclone config
+
+e) Edit existing remote
+n) New remote
+d) Delete remote
+r) Rename remote
+c) Copy remote
+s) Set configuration password
+q) Quit config
+e/n/d/r/c/s/q&gt; n
+name&gt; gog-remote
+Type of storage to configure.
+Enter a string value. Press Enter for the default (&quot;&quot;).
+Choose a number from below, or type in your own value
+ 1 / 1Fichier
+   \ &quot;fichier&quot;
+ 2 / Alias for an existing remote
+   \ &quot;alias&quot;
+ 3 / Amazon Drive
+   \ &quot;amazon cloud drive&quot;
+...
+13 / Google Drive
+   \ &quot;drive&quot;
+Storage&gt; 13
+** See help for drive backend at: https://rclone.org/drive/ **
+
+Google Application Client Id
+Setting your own is recommended.
+See https://rclone.org/drive/#making-your-own-client-id for how to create your own.
+If you leave this blank, it will use an internal key which is low performance.
+Enter a string value. Press Enter for the default (&quot;&quot;).
+client_id&gt; &lt;my-client-id&gt;
+Google Application Client Secret
+Setting your own is recommended.
+Enter a string value. Press Enter for the default (&quot;&quot;).
+client_secret&gt; &lt;my-secret&gt;
+Scope that rclone should use when requesting access from drive.
+Enter a string value. Press Enter for the default (&quot;&quot;).
+Choose a number from below, or type in your own value
+ 1 / Full access all files, excluding Application Data Folder.
+   \ &quot;drive&quot;
+ 2 / Read-only access to file metadata and file contents.
+   \ &quot;drive.readonly&quot;
+   / Access to files created by rclone only.
+ 3 | These are visible in the drive website.
+   | File authorization is revoked when the user deauthorizes the app.
+   \ &quot;drive.file&quot;
+   / Allows read and write access to the Application Data folder.
+ 4 | This is not visible in the drive website.
+   \ &quot;drive.appfolder&quot;
+   / Allows read-only access to file metadata but
+ 5 | does not allow any access to read or download file content.
+   \ &quot;drive.metadata.readonly&quot;
+scope&gt; 1
+ID of the root folder
+Leave blank normally.
+
+Fill in to access &quot;Computers&quot; folders (see docs), or for rclone to use
+a non root folder as its starting point.
+
+Note that if this is blank, the first time rclone runs it will fill it
+ID of the root folder
+in with the ID of the root folder.
+
+Enter a string value. Press Enter for the default (&quot;&quot;).
+root_folder_id&gt;
+Service Account Credentials JSON file path
+Leave blank normally.
+Needed only if you want use SA instead of interactive login.
+Enter a string value. Press Enter for the default (&quot;&quot;).
+service_account_file&gt;
+Edit advanced config? (y/n)
+y) Yes
+n) No (default)
+y/n&gt; n
+Remote config
+Use auto config?
+ * Say Y if not sure
+ * Say N if you are working on a remote or headless machine
+y) Yes (default)
+n) No
+y/n&gt; n
+Please go to the following link: https://accounts.google.com/o/oauth2/auth?access_type=offline&amp;client_id=redacted
+Log in and authorize rclone for access
+Enter verification code&gt;</pre>
+</div></div><p>Copy the URL link.</p><h3 id="GoogleDriveaccessusingrclone-Authorizerclonefromabrowseronyourlocalmachine">Authorize rclone from a browser on your local machine</h3><p>Open Chrome (or other) and paste the link copied from the step above.</p><p>You’ll  likely get prompted regarding site security, click advanced configuration, continue, accept the risks, etc. as needed. Sign in with your Google account then copy the code  displayed.</p><h3 id="GoogleDriveaccessusingrclone-Finish‘rcloneconfig’ontheloginnode">Finish ‘rclone config’ on the login node</h3><p>On the login node, paste the code in the result field.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">...
+Enter verification code&gt; &lt;copied-code&gt;
+Configure this as a team drive?
+y) Yes
+n) No (default)
+y/n&gt; n
+--------------------
+[gog-remote]
+type = drive
+client_id = &lt;my-client-id&gt;
+client_secret = &lt;my-secret&gt;
+scope = drive
+token = {&quot;access_token&quot;:&quot;redacted&quot;,&quot;token_type&quot;:&quot;Bearer&quot;,&quot;refresh_token&quot;:&quot;redacted&quot;,&quot;expiry&quot;:&quot;2020-11-05T12:57:30.362283974-08:00&quot;}
+--------------------
+y) Yes this is OK (default)
+e) Edit this remote
+d) Delete this remote
+y/e/d&gt; y
+Current remotes:
+
+Name                 Type
+====                 ====
+gog-remote           drive
+
+e) Edit existing remote
+n) New remote
+d) Delete remote
+r) Rename remote
+c) Copy remote
+s) Set configuration password
+q) Quit config
+e/n/d/r/c/s/q&gt; q
+</pre>
+</div></div><p>Rclone remote configurations are saved in <code>~/.config/rclone/rclone.conf</code></p><h3 id="GoogleDriveaccessusingrclone-Runrclone">Run rclone</h3><p>Documentation on rclone commands is available: <a class="external-link" href="https://rclone.org/commands/" rel="nofollow">https://rclone.org/commands/</a></p><p>List contents of your Google Drive</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ module load rclone/1.52.2
+$ rclone ls gog-remote:
+       -1 DDF-notes.docx
+  3225657 fullsizeoutput.jpeg
+  2317457 final.pdf
+    25262 wire.PDF</pre>
+</div></div><p>Copy files</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone copy --help</pre>
+</div></div><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If you are familiar with <code>rsync</code>, rclone always works as if you had written a trailing / - meaning &quot;copy the contents of this directory&quot;. This applies to all commands and whether you are talking about the source or destination.</p></div></div><p>Copy the contents of a folder from Google Drive to Talapas in your current working directory. In this example the folder is ‘MyFirstFolder’ and contains the file ‘perfsonar-pscheduletests.rft’</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone copy gog-remote:myFirstFolder .
+$ ls -l perfsonar-pscheduletests.rtf
+-rw-r--r-- 1 user group 11693 Jul 22 16:01 perfsonar-pscheduletests.rtf</pre>
+</div></div><p>Copy the contents of all Google Drive to Talapas</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone copy gog-remote: /projects/pirg/shared</pre>
+</div></div><p>Copy a file from Talapas to Google Drive</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone copy ./hello.txt gog-remote:myFirstFolder</pre>
+</div></div><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If you use the rclone sync command always run with --dry-run flag first! This command has the potential to delete data.</p></div></div><h3 id="GoogleDriveaccessusingrclone-Tokensandexpirations">Tokens and expirations</h3><p>When using rclone with your own Google client ID access tokens are valid for 1 hour. But, re-authentication is immediate and requires no input of entering passwords again. </p><p />
+</body>
+</html>

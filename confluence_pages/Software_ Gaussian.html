@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Software: Gaussian</title></head>
+<body>
+<h1>Software: Gaussian</h1>
+<p>In order to use this software, you must be a member of the “gaussian” Linux group, due to licensing restrictions.  If you need to be added, please submit a ticket.</p><p>Gaussian cannot use multiple hosts, but it can use multiple CPUs on the same host.  <strong>The Gaussian input file needs to include information about the number of CPUs and amount of memory available (per your SLURM job requests).</strong></p><p>Your SLURM (sbatch) input file might look like this</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash
+#SBATCH --partition=compute
+#SBATCH --mem=4G
+#SBATCH --job-name=yourjob
+#SBATCH --output=yourjob.slurm.out
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=28
+#SBATCH --account=youraccount
+
+module load gaussian
+
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
+
+# The CPU and memory parameters requested from SLURM should match those in the
+# Gaussian input file.  For the above, use
+
+# %NProcShared=28
+# %Mem=4GB
+
+# Gaussian doesn&#39;t seem to use much memory, but you may as well give it at
+# least 4GB.  (The default seems to be 800MB.)
+
+\time g09 &lt; yourinput &gt; youroutput</pre>
+</div></div><p>Note again that the file ‘yourinput’ should include the two mentioned “%” lines at the top, like so</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">%NProcShared=28
+%Mem=4GB</pre>
+</div></div><p>You can choose to use fewer or more CPUs, but not more than the hosts in the partition you select have.</p><p>If your jobs crashes (or produces an “oom” or “out of memory” error), you should increase the memory request.  Gaussian doesn’t seem to use a lot of memory, but for some jobs, you might have to double or quadruple this value.</p>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Software: Stata</title></head>
+<body>
+<h1>Software: Stata</h1>
+<p><style>[data-colorid=jtbcxpy1ya]{color:#222222} html[data-color-mode=dark] [data-colorid=jtbcxpy1ya]{color:#dddddd}[data-colorid=d5la9jpro1]{color:#222222} html[data-color-mode=dark] [data-colorid=d5la9jpro1]{color:#dddddd}[data-colorid=kne6mlvz6u]{color:#222222} html[data-color-mode=dark] [data-colorid=kne6mlvz6u]{color:#dddddd}[data-colorid=n8miwmpzwo]{color:#222222} html[data-color-mode=dark] [data-colorid=n8miwmpzwo]{color:#dddddd}[data-colorid=g43wckr962]{color:#222222} html[data-color-mode=dark] [data-colorid=g43wckr962]{color:#dddddd}[data-colorid=lovb178hxs]{color:#222222} html[data-color-mode=dark] [data-colorid=lovb178hxs]{color:#dddddd}[data-colorid=lfnyqzqy8a]{color:#222222} html[data-color-mode=dark] [data-colorid=lfnyqzqy8a]{color:#dddddd}[data-colorid=jzzbyo7f06]{color:#222222} html[data-color-mode=dark] [data-colorid=jzzbyo7f06]{color:#dddddd}[data-colorid=i8lc6b07t2]{color:#222222} html[data-color-mode=dark] [data-colorid=i8lc6b07t2]{color:#dddddd}[data-colorid=wtdsw7l6g4]{color:#222222} html[data-color-mode=dark] [data-colorid=wtdsw7l6g4]{color:#dddddd}[data-colorid=ahxui1xkc1]{color:#222222} html[data-color-mode=dark] [data-colorid=ahxui1xkc1]{color:#dddddd}[data-colorid=lsr6c6a2n4]{color:#222222} html[data-color-mode=dark] [data-colorid=lsr6c6a2n4]{color:#dddddd}[data-colorid=azvsplm08u]{color:#222222} html[data-color-mode=dark] [data-colorid=azvsplm08u]{color:#dddddd}[data-colorid=h5mcrzfsu5]{color:#222222} html[data-color-mode=dark] [data-colorid=h5mcrzfsu5]{color:#dddddd}[data-colorid=tntsd4udoa]{color:#222222} html[data-color-mode=dark] [data-colorid=tntsd4udoa]{color:#dddddd}[data-colorid=w0c7vovs3o]{color:#222222} html[data-color-mode=dark] [data-colorid=w0c7vovs3o]{color:#dddddd}[data-colorid=z3yskvmyhh]{color:#222222} html[data-color-mode=dark] [data-colorid=z3yskvmyhh]{color:#dddddd}</style><span data-colorid="lovb178hxs">Stata<span data-colorid="z3yskvmyhh"><span>&nbsp;</span>is a general-purpose<span>&nbsp;</span></span>statistical<span data-colorid="g43wckr962"><span>&nbsp;</span>software package</span>.</span></p><h1 id="Software:Stata-Commands"><span data-colorid="d5la9jpro1">Commands</span></h1><p><span data-colorid="tntsd4udoa">The commands&nbsp;<code>stata</code>,&nbsp;<code>stata-se</code>, and&nbsp;<code>stata-mp</code> run Stata in command-line mode.&nbsp; The&nbsp;<code>stata</code> command is the &quot;standard version&quot;, and&nbsp;<code>stata-se</code> is the &quot;special edition&quot;, which has larger limits.&nbsp; These are both single-core programs.</span></p><p><span data-colorid="lsr6c6a2n4">The&nbsp;<code>stata-mp</code> command uses multiple CPU cores, which might be faster for some scenarios. By default, it will use all cores available on the host.&nbsp; This behavior can be controlled using the Stata&nbsp;<code>set processors</code> command.</span></p><p><span data-colorid="wtdsw7l6g4">There are corresponding commands <span data-colorid="kne6mlvz6u"><code>xstata</code>,&nbsp;<code>xstata-se</code>, and&nbsp;<code>xstata-mp</code></span></span>&nbsp;that will start Stata in GUI mode.&nbsp; In order for this to work, you must use X forwarding, as described in&nbsp;<a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756828/How-to+Run+an+X11+application" data-linked-resource-id="2755756828" data-linked-resource-version="1" data-linked-resource-type="page">How-to Run an X11 application</a>.</p><h1 id="Software:Stata-LocalDetails"><span data-colorid="w0c7vovs3o">Local Details</span></h1><p><span data-colorid="i8lc6b07t2">The current license is <em>limited to three users</em>.&nbsp; Please be sure to exit the program when you are done.</span></p><p><span data-colorid="lfnyqzqy8a"><span data-colorid="n8miwmpzwo">When running&nbsp;<code>stata-mp</code>, it's important match the SLURM resource request to the number of cores used by&nbsp;<code>stata-mp</code>.&nbsp; For the default behavior (use all cores), use the SLURM <code>--cpus-per-task</code> flag to request the cores.&nbsp; See&nbsp;<a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756791/How-to+Submit+an+OpenMP+Job" data-linked-resource-id="2755756791" data-linked-resource-version="4" data-linked-resource-type="page">How-to Submit an OpenMP Job</a> for an example of this in a batch script, or&nbsp;<a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756536/How-to+Start+an+Interactive+Job" data-linked-resource-id="2755756536" data-linked-resource-version="4" data-linked-resource-type="page">How-to Start an Interactive Job</a> for an interactive session.</span></span></p><h1 id="Software:Stata-Documentation"><span data-colorid="h5mcrzfsu5">Documentation</span></h1><p><span data-colorid="jtbcxpy1ya"><a class="external-link" href="https://www.stata.com/" rel="nofollow">Stata Website</a>&nbsp;</span><span data-colorid="jzzbyo7f06">&ndash;&nbsp;<a class="external-link" href="https://www.stata.com/support/" rel="nofollow">Documentation</a> &ndash;&nbsp;<a class="external-link" href="https://en.wikipedia.org/wiki/Stata" rel="nofollow">Wikipedia</a></span></p><h1 id="Software:Stata-UsageExamples"><span data-colorid="azvsplm08u">Usage Examples</span></h1><h2 id="Software:Stata-HelloWorld"><span data-colorid="ahxui1xkc1">Hello World</span></h2><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Emacs" data-theme="Emacs">$ module load stata
+
+$ cat helloworld.do
+/* stata hello world program */
+
+program define hello
+	di &quot;Hello World&quot;
+end
+
+hello
+
+$ stata -b do helloworld.do
+
+$ ls
+helloworld.do  helloworld.log
+
+$ less helloworld.log
+.
+.
+.
+
+. do helloworld.do 
+
+. /* stata hello world program */
+. 
+. program define hello
+  1.         di &quot;Hello World&quot;
+  2. end
+
+. 
+. hello
+Hello World
+
+. 
+end of do-file
+</pre>
+</div></div><h2 class="auto-cursor-target" id="Software:Stata-SimpleRegression">Simple Regression</h2><p>Given an input file <code>auto.do</code></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>auto.do</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Emacs" data-theme="Emacs">sysuse auto
+
+regress price weight mpg
+
+regress price weight mpg foreign</pre>
+</div></div><p>run the command</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Emacs" data-theme="Emacs">stata -b do auto.do</pre>
+</div></div><p>which gives the result in <code>auto.log</code></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>auto.log</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Emacs" data-theme="Emacs">. do auto.do
+
+. sysuse auto
+(1978 Automobile Data)
+
+.
+. regress price weight mpg
+
+      Source |       SS       df       MS              Number of obs =      74
+-------------+------------------------------           F(  2,    71) =   14.74
+       Model |   186321280     2  93160639.9           Prob &gt; F      =  0.0000
+    Residual |   448744116    71  6320339.67           R-squared     =  0.2934
+-------------+------------------------------           Adj R-squared =  0.2735
+       Total |   635065396    73  8699525.97           Root MSE      =    2514
+
+------------------------------------------------------------------------------
+       price |      Coef.   Std. Err.      t    P&gt;|t|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+      weight |   1.746559   .6413538     2.72   0.008      .467736    3.025382
+         mpg |  -49.51222   86.15604    -0.57   0.567    -221.3025     122.278
+       _cons |   1946.069    3597.05     0.54   0.590    -5226.245    9118.382
+------------------------------------------------------------------------------
+
+.
+. regress price weight mpg foreign
+
+      Source |       SS       df       MS              Number of obs =      74
+-------------+------------------------------           F(  3,    70) =   23.29
+       Model |   317252881     3   105750960           Prob &gt; F      =  0.0000
+    Residual |   317812515    70  4540178.78           R-squared     =  0.4996
+-------------+------------------------------           Adj R-squared =  0.4781
+       Total |   635065396    73  8699525.97           Root MSE      =  2130.8
+
+------------------------------------------------------------------------------
+       price |      Coef.   Std. Err.      t    P&gt;|t|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+      weight |   3.464706    .630749     5.49   0.000     2.206717    4.722695
+         mpg |    21.8536   74.22114     0.29   0.769    -126.1758     169.883
+     foreign |    3673.06   683.9783     5.37   0.000     2308.909    5037.212
+       _cons |  -5853.696   3376.987    -1.73   0.087    -12588.88    881.4934
+------------------------------------------------------------------------------
+</pre>
+</div></div><p><br /></p>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-to Submit an OpenMP Job</title></head>
+<body>
+<h1>How-to Submit an OpenMP Job</h1>
+<p></p><h2 id="How-toSubmitanOpenMPJob-Step-by-stepguide">Step-by-step guide</h2><p>There are two steps involved in writing a job script to run an <a class="external-link" href="https://en.wikipedia.org/wiki/OpenMP" rel="nofollow">OpenMP</a> (OMP) job in SLURM:</p><ol start="1"><li><p>Specify the number of cores to reserve for your OMP job</p></li><li><p>Communicate that information to OpenMP by defining the environment variable <code>OMP_NUM_THREADS</code></p></li></ol><p> There are several ways to reserve a given number of CPU cores in SLURM. For example</p><p style="text-align: center;">number of physical CPU cores = <em>number of nodes</em> * <em>number of tasks-per-node</em> * <em>number of cpus-per-task</em>  </p><p>In a strictly OMP job (for hybrid jobs see the <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756637/How-to+Submit+a+Hybrid+Job" data-linked-resource-id="2755756637" data-linked-resource-version="1" data-linked-resource-type="page">How-to Submit a Hybrid Job</a> article) the <em>number of nodes</em> will always be 1.  We will leave the <em>number of tasks-per-node</em> set to its default value of 1 as this option is best reserved for controlling the number of MPI processes.  So the <em>number of cpus-per-task</em> will control the number of physical CPU cores reserved for our job.  Most nodes on Talapas have 28 physical CPU cores per node (dual E5-2690v4 Intel chips).  Let's reserve all of them for our job:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash
+#SBATCH --partition=short   ### Partition
+#SBATCH --job-name=HelloOMP ### Job Name
+#SBATCH --time=00:10:00     ### WallTime
+#SBATCH --nodes=1           ### Number of Nodes
+#SBATCH --ntasks-per-node=1 ### Number of tasks (MPI processes)
+#SBATCH --cpus-per-task=28  ### Number of threads per task (OMP threads)
+#SBATCH --account=hpcrcf    ### Account used for job submission
+
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+./hello_omp</pre>
+</div></div><p>Note that we define the value of <code>OMP_NUM_THREADS</code> to be equal to the value of the SLURM defined environment variable <code>$SLURM_CPUS_PER_TASK</code>. By defining <code>OMP_NUM_THREADS</code> in the this way we ensure that any change to the parameter <code>--cpus-per-task</code> in our script will automatically be communicated to OMP.</p><h2 id="How-toSubmitanOpenMPJob-Relatedarticles">Related articles</h2><p></p>
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="content-by-label macro-blank-experience ">
+                    <h5>Filter by label</h5>
+                <p>
+            There are no items with the selected labels at this time.
+                    </p>
+    </div>
+<p><br/></p><p><br/></p><p><br/></p>
+</body>
+</html>

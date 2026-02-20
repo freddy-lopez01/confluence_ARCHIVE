@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-to: Install Globus CLI</title></head>
+<body>
+<h1>How-to: Install Globus CLI</h1>
+<p><style>[data-colorid=uyjnv4w4we]{color:#333333} html[data-color-mode=dark] [data-colorid=uyjnv4w4we]{color:#cccccc}[data-colorid=ajtptktw52]{color:#333333} html[data-color-mode=dark] [data-colorid=ajtptktw52]{color:#cccccc}</style><strong>What is Globus CLI?</strong></p><p>Globus CLI allows you to programmatically transfer files. Globus CLI is installed on Talapas login nodes and accessed by running:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">[marka@login2 ~]$ module load globus</pre>
+</div></div><p /><p>You can also install Globus CLI on your laptop of lab server for use with Globus Personal Connect. </p><p>Below are instructions for installing on a Mac:</p><ul><li><p>Globus CLI reference documentation, <a class="external-link" href="https://docs.globus.org/cli/reference/" rel="nofollow">https://docs.globus.org/cli/reference/</a></p></li><li><p>Globus CLI installation documentation, <a class="external-link" href="https://docs.globus.org/cli/installation/" rel="nofollow">https://docs.globus.org/cli/installation/</a></p></li><li><p>Install any prerequisites as needed.&nbsp;The installation uses pip and the full version of python3 is&nbsp;recommended, <a class="external-link" href="https://docs.globus.org/cli/installation/prereqs/" rel="nofollow">https://docs.globus.org/cli/installation/prereqs/</a></p><ul><li><p>Here's the documentation to install python3 on a mac using the homebrew package manager, <a class="external-link" href="https://docs.python-guide.org/starting/install3/osx/#install3-osx" rel="nofollow">https://docs.python-guide.org/starting/install3/osx/#install3-osx</a></p></li></ul></li></ul><p /><p><strong>Install Globus CLI</strong></p><p><code>pip install --upgrade --user globus-cli</code></p><p /><p><strong>Globus CLI examples</strong>&nbsp;</p><p>Globus Login</p><p>After running <code>globus login</code> in your terminal window, you will be directed to a web page to login with your UO credentials.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">Marks-MacBook-Pro:~ marka$ globus login
+You are running 'globus login', which should automatically open a browser window for you to login.
+If this fails or you experience difficulty, try 'globus login --no-local-server'
+---
+
+You have successfully logged in to the Globus CLI!
+
+You can check your primary identity with
+  globus whoami
+
+For information on which of your identities are in session use
+  globus session show
+
+Logout of the Globus CLI with
+  globus logout
+
+Marks-MacBook-Pro:~ marka$ globus whoami
+marka@uoregon.edu
+Marks-MacBook-Pro:~ marka$ globus get-identities 'marka@uoregon.edu'
+c7108429-4afb-44b0-9957-e28e56bdf396</pre>
+</div></div><p /><p>List available commands</p><p><code>globus list-commands</code></p><p /><p>Search for a Globus endpoint</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">Marks-MacBook-Pro:~ marka$ globus endpoint search Talapas
+ID                                   | Owner                                                        | Display Name
+------------------------------------ | ------------------------------------------------------------ | ---------------
+b4221f50-6dc5-11e9-bf46-0e4a062367b8 | uoregon@globusid.org                                         | Talapas</pre>
+</div></div><p /><p>Search for a Globus endpoint with filter</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">Marks-MacBook-Pro:~ marka$ globus endpoint search --filter-scope my-endpoints
+ID                                   | Owner             | Display Name
+------------------------------------ | ----------------- | ----------------
+97e58874-d33f-11e9-939f-02ff96a5aa76 | marka@uoregon.edu | marka-MacBookPro
+79c2ad02-acd1-11e9-a379-0a2653bc2660 | marka@uoregon.edu | marka-testing</pre>
+</div></div><p /><p>Display information about the Talapas endpoint</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">Marks-MacBook-Pro:~ marka$ globus endpoint show b4221f50-6dc5-11e9-bf46-0e4a062367b8
+Display Name:              Talapas
+ID:                        b4221f50-6dc5-11e9-bf46-0e4a062367b8
+Owner:                     uoregon@globusid.org
+Activated:                 False
+Shareable:                 True
+Department:                Research Advanced Computing Services
+Keywords:                  attached storage
+Endpoint Info Link:        https://hpc.uoregon.edu
+Contact E-mail:            racs@uoregon.edu
+Organization:              University of Oregon
+Department:                Research Advanced Computing Services
+Other Contact Info:
+Visibility:                True
+Default Directory:         /~/
+Force Encryption:          False
+Managed Endpoint:          True
+Subscription ID:           cc122247-7d3e-11e7-8d49-22000b9923ef
+Legacy Name:               uoregon#Talapas2
+Local User Info Available: True</pre>
+</div></div><p /><p>Activate/Authenticate against an endpoint</p><p>You will be directed to a web page to login with your UO credentials. Click 'Advanced' to enter credential lifetime.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">Marks-MacBook-Pro:~ marka$ globus endpoint activate --web 97e58874-d33f-11e9-939f-02ff96a5aa76
+
+</pre>
+</div></div><p>Transfer file from one endpoint to another</p><p>For example, transfer a directory on my local macbook endpoint to an endpoint I've created on Talapas.</p><p><em>Note:</em> A destination directory name is required. Also, <code>$dest_ep</code> has a 'Host Path' of&nbsp;<code>/projects/hpcrcf/marka/testing/</code><span data-colorid="ajtptktw52"> this is not visible in the CLI command ouput '</span><code>globus endpoint show $dest_ep</code><span data-colorid="uyjnv4w4we">'</span></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">Marks-MacBook-Pro:~ marka$ source_ep=97e58874-d33f-11e9-939f-02ff96a5aa76
+Marks-MacBook-Pro:~ marka$ dest_ep=79c2ad02-acd1-11e9-a379-0a2653bc2660
+Marks-MacBook-Pro:~ marka$ globus transfer -r --verify-checksum $source_ep:/Users/marka/globus_ep/linux-5.2.13-copy1/ $dest_ep:linux-copy1
+Message: The transfer has been accepted and a task has been created and queued for execution
+Task ID: ad31ba86-d35d-11e9-939f-02ff96a5aa76</pre>
+</div></div><p /><p>View tasks</p><p><code>globus task list</code><br /></p><p>View only active tasks</p><p><code>globus task list --filter-status ACTIVE</code></p><p /><p>Show details of a task</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">Marks-MacBook-Pro:~ marka$ globus task show 4a86fc98-d358-11e9-9cf3-0edb67dd7a14
+Label:                   None
+Task ID:                 4a86fc98-d358-11e9-9cf3-0edb67dd7a14
+Is Paused:               False
+Type:                    TRANSFER
+Directories:             4302
+Files:                   64545
+Status:                  SUCCEEDED
+Request Time:            2019-09-09 23:19:38+00:00
+Faults:                  0
+Total Subtasks:          68848
+Subtasks Succeeded:      68848
+Subtasks Pending:        0
+Subtasks Retrying:       0
+Subtasks Failed:         0
+Subtasks Canceled:       0
+Subtasks Expired:        0
+Completion Time:         2019-09-09 23:24:40+00:00
+Source Endpoint:         marka-MacBookPro
+Source Endpoint ID:      97e58874-d33f-11e9-939f-02ff96a5aa76
+Destination Endpoint:    marka-testing
+Destination Endpoint ID: 79c2ad02-acd1-11e9-a379-0a2653bc2660
+Bytes Transferred:       819556855
+Bytes Per Second:        2714391</pre>
+</div></div>
+</body>
+</html>

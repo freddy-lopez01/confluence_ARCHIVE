@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-To: Installing R and R packages using conda</title></head>
+<body>
+<h1>How-To: Installing R and R packages using conda</h1>
+<h1 id="How-To:InstallingRandRpackagesusingconda-Overview:">Overview:</h1><p>R is a programming language used for statistical computing and data analysis, while Conda is a package manager that simplifies software installation and environment management across platforms. You can use Conda to create environments where R can be run, and install R packages within these environments, ensuring a consistent and isolated setup for your projects. This method will also allow you to share your exact custom <code>R</code> environments with others. </p><h1 id="How-To:InstallingRandRpackagesusingconda-CreatingaCondaenvironmentwithRinstalled">Creating a Conda environment with R installed</h1><p>There are two methods in which you can create a conda environment with your desired version of R, along with any R packages you wish to install. The preferred way (for sake of reproducibility), is by creating an <code>environment.yml</code> file for the conda environment and specifiying the R version and packages you wish to install. The second is to create a new environment with R installed and install packages as you need. </p><h1 id="How-To:InstallingRandRpackagesusingconda-Loadingminiconda3:">Loading miniconda3:</h1><p>In order to create a conda environment, we need to have conda available within out session. To do this, simply load miniconda using <code>module load</code>:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ module load miniconda3/20240410</pre>
+</div></div><p>Once miniconda3 is loaded successfully, choose a method in which to create your environment.</p><h2 id="How-To:InstallingRandRpackagesusingconda-Usinganenvironment.yml:">Using an <code>environment.yml</code>: </h2><ol start="1"><li><p><strong>Creating </strong><code>environment.yml</code></p><ol start="1"><li><p>start by creating a new text file named <code>environment.yml</code> in your project directory</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">touch environment.yml</pre>
+</div></div></li></ol></li><li><p><strong>installing R packages</strong></p><ol start="1"><li><p>Conda also allows users to be able to create environments for R and allows users to create and manage their own R environments. To do this, you will need to specify a few additional channels for the <code>R</code> libraries. An example <code>environment.yml</code> with the necessary channels and some example packages can be seen below: </p><ol start="1"><li><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">name: name-of-your-choosing
+channels:
+  - defaults
+  - conda-forge
+  - bioconda
+  - R
+dependencies: 
+  - r-base=4.4 # change to desired R version
+  - r-scales
+  - r-seqinr
+  - r-ape
+  - r-castor
+  - r-phytools
+  - and any other additionall packages...</pre>
+</div></div></li></ol></li></ol></li></ol><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>The conda channels <code>defaults</code> and <code>conda-forge</code> are standard conda channels which are, as the first name implies, the default channels. Conda will look here first when trying to satisfy package installations. However, this is not enough to satisfy installing R and its available packages. This is why the <code>bioconda</code> and <code>R</code> channels need to be specified. </p></div></div><p /><ol start="3"><li><p><strong>Creating the conda environment with miniconda3: </strong>Once the <code>environment.yml</code> is complete with all required dependencies, we can create the environemnt with the following commands</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ conda env create --solver=libmamba -f environment.yml</pre>
+</div></div><p>Upon successful completion, you can activate the environment by using:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ conda activate name-specified-in-environment-file</pre>
+</div></div></li><li><p><strong>Deactivating conda environment:</strong>Once finished with your session, simply enter:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ conda deactivate</pre>
+</div></div></li></ol><p style="margin-left: 30.0px;">This will quit the conda environment until you reactivate it again when needed.</p><h2 id="How-To:InstallingRandRpackagesusingconda-Notusingenvironment.yml:">Not using <code>environment.yml</code>:</h2><ol start="1"><li><p><strong>Create a conda environment: </strong></p><ol start="1"><li><p>To create a conda environment without using an <code>environment.yml</code> file, simply provide a name (“example_environemnt&quot;)for your environment in the command below:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ conda create --solver=libmamba --name example_environment r=4.2.0</pre>
+</div></div><ol start="1"><li><p>Note: This documents focuses on using <code>R</code> you can specify the version of python as seen above with <code>python=VERSION</code> and <code>r=VERSION</code> If not specified, conda will use its default python version. </p></li></ol></li></ol></li><li><p><strong>Activate environment: </strong></p><ol start="1"><li><p>Once the environemnt has been created, simply activate it via the command: <code>$ conda activate example_environment</code> (where “example_environment” is the name you specifed in the previous command).</p></li></ol></li><li><p><strong>Using R to install packages: </strong>Once activated, you have the flexibility to incrementally add new packages and dependencies to your environment as needed to adapt to changing workflow requirements using R’s <code>install.packages()</code> or using conda. This allows you to create a tailor the environment with only the packages you need.</p><ol start="1"><li><p><strong>Using </strong><code>install.packages()</code></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ R
+R version 4.2.0 (2022-04-22) -- &quot;Vigorous Calisthenics&quot;
+Copyright (C) 2022 The R Foundation for Statistical Computing
+Platform: x86_64-conda-linux-gnu (64-bit)
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type &#39;license()&#39; or &#39;licence()&#39; for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type &#39;contributors()&#39; for more information and
+&#39;citation()&#39; on how to cite R or R packages in publications.
+
+Type &#39;demo()&#39; for some demos, &#39;help()&#39; for on-line help, or
+&#39;help.start()&#39; for an HTML browser interface to help.
+Type &#39;q()&#39; to quit R.
+
+
+&gt; install.packages(&quot;ggplot2&quot;)</pre>
+</div></div></li><li><p><strong>Using </strong><code>conda</code> (example r package: <code>ggplot2</code>)</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ conda install -c conda-forge -c R r-ggplot2</pre>
+</div></div></li></ol></li><li><p><strong>Deactivating conda environment:</strong></p><ol start="1"><li><p>Once finished with your session, simply enter:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ conda deactivate</pre>
+</div></div></li></ol></li></ol><p style="margin-left: 30.0px;">This will quit the conda environment until you reactivate it again when needed.</p><h1 id="How-To:InstallingRandRpackagesusingconda-ReactivatingExistingCondaEnvironments:">Reactivating Existing Conda Environments:</h1><p>To reactivate an existing environment that was created:</p><ol start="1"><li><p><strong>Load miniconda3:</strong></p><ol start="1"><li><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ module load miniconda3/20240410</pre>
+</div></div></li></ol></li><li><p><strong>Find environment name: </strong></p><ol start="1"><li><p>If you forgot what your environments name was, you can either refer back to your <code>environment.yml</code> file or use the command: <code>$ conda env list</code>. This will produce a list of all the available conda environments and should help you remember what the name was.</p></li></ol></li><li><p><strong>Activate environment:</strong></p><ol start="1"><li><p><strong> </strong>As before, once you have the name of your created environment, simply do:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ conda activate environment_name</pre>
+</div></div></li></ol></li></ol><p />
+
+
+
+
+
+
+
+
+
+
+
+    
+    <ul class="content-by-label">
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="3037134854" data-linked-resource-id="3037134854" data-linked-resource-type="page" data-linked-resource-version="8" href="/wiki/spaces/TW/pages/3037134854/How-to+Sharing+exporting+conda+environments">How-to: Sharing/exporting conda environments</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756536" data-linked-resource-id="2755756536" data-linked-resource-type="page" data-linked-resource-version="4" href="/wiki/spaces/TW/pages/2755756536/How-to+Start+an+Interactive+Job">How-to Start an Interactive Job</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="3273261059" data-linked-resource-id="3273261059" data-linked-resource-type="page" data-linked-resource-version="2" href="/wiki/spaces/TW/pages/3273261059/How-To+Running+Alphafold3+on+Talapas">How-To: Running Alphafold3 on Talapas</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757302" data-linked-resource-id="2755757302" data-linked-resource-type="page" data-linked-resource-version="6" href="/wiki/spaces/TW/pages/2755757302/How-to+Install+Globus+CLI">How-to: Install Globus CLI</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757104" data-linked-resource-id="2755757104" data-linked-resource-type="page" data-linked-resource-version="6" href="/wiki/spaces/TW/pages/2755757104/How-to+Create+a+Globus+Guest+Collection">How-to: Create a Globus Guest Collection</a>
+                        
+                        
+                    </div>
+    </li>
+    </ul>
+<p />
+</body>
+</html>

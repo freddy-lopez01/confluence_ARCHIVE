@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-To: Running Alphafold3 on Talapas</title></head>
+<body>
+<h1>How-To: Running Alphafold3 on Talapas</h1>
+<p>An Alphafold3 module is available on Talapas. For convience and ease of use we have included some scripts to make running the Alphafold3 pipeline straightforward, but the containerized alphafold3 can also be run directly.</p><p>An Alphafold3 image file can be found at:</p><p><code>/packages/alphafold3/3.0.0/alphafold3.sif</code></p><p>This image file can be run with Apptainer/Singulatrity. For example,</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">apptainer exec \
+     --nv \
+     --bind $HOME/af_input:/&lt;UID&gt;/af_input \
+     --bind $HOME/af_output:/&lt;UID&gt;/af_output \
+     --bind /packages/alphafold3/models:/home/&lt;UID&gt;/models \
+     --bind /packages/alphafold3/public_databases:/home/&lt;UID&gt;/public_databases \
+     alphafold3.sif \
+     python /packages/alphafold3/3.0.0/src/run_alphafold.py \
+     --json_path=&lt;INPUT_FILE_LOCATION&gt; \
+     --model_dir=/packages/alphafold3/models \
+     --db_dir=/packages/alphafold3/public_databases \
+     --output_dir=&lt;OUTPUT_LOCATION&gt;</pre>
+</div></div><p>When you run <code>module load alphafold3/3.0.0</code> in the command line, some helper scripts will be added to your path. Using the <code>alphafold3</code> helper method will run the container and set the correct paths so Alphafold3 can use the public databases and model paramters centrally stored on Talapas. You will still have to supply inputs for the path to the input directory (or input json) and the  desired output directory path:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">alphafold3 \
+    --json_path=/path/to/input_file.json \
+    --output_dir=/home/&lt;UID&gt;/af_out/ [other options]</pre>
+</div></div><h2 id="How-To:RunningAlphafold3onTalapas-Relatedarticles"><img class="emoticon emoticon-blue-star" data-emoji-id="1f4cb" data-emoji-shortname=":clipboard:" data-emoji-fallback="\uD83D\uDCCB" src="https://hpcrcf.atlassian.net/wiki/s/673723061/6452/78df15ad8f909ed08199d21c49a7fd894fb13b42/_/images/icons/emoticons/72/1f4cb.png" width="16" height="16" data-emoticon-name="blue-star" alt="(blue star)" /> Related articles</h2>
+
+
+
+
+
+
+
+
+
+
+
+    
+    <ul class="content-by-label">
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="3037134854" data-linked-resource-id="3037134854" data-linked-resource-type="page" data-linked-resource-version="8" href="/wiki/spaces/TW/pages/3037134854/How-to+Sharing+exporting+conda+environments">How-to: Sharing/exporting conda environments</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756536" data-linked-resource-id="2755756536" data-linked-resource-type="page" data-linked-resource-version="4" href="/wiki/spaces/TW/pages/2755756536/How-to+Start+an+Interactive+Job">How-to Start an Interactive Job</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="3273261059" data-linked-resource-id="3273261059" data-linked-resource-type="page" data-linked-resource-version="2" href="/wiki/spaces/TW/pages/3273261059/How-To+Running+Alphafold3+on+Talapas">How-To: Running Alphafold3 on Talapas</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757302" data-linked-resource-id="2755757302" data-linked-resource-type="page" data-linked-resource-version="6" href="/wiki/spaces/TW/pages/2755757302/How-to+Install+Globus+CLI">How-to: Install Globus CLI</a>
+                        
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757104" data-linked-resource-id="2755757104" data-linked-resource-type="page" data-linked-resource-version="6" href="/wiki/spaces/TW/pages/2755757104/How-to+Create+a+Globus+Guest+Collection">How-to: Create a Globus Guest Collection</a>
+                        
+                        
+                    </div>
+    </li>
+    </ul>
+</body>
+</html>

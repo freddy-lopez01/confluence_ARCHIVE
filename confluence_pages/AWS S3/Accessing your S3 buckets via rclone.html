@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Accessing your S3 buckets via rclone</title></head>
+<body>
+<h1>Accessing your S3 buckets via rclone</h1>
+<p><code>rclone</code> is a great command-line tool designed for managing and synchronizing files with Amazon S3 and other S3-compatible storage options. It allows you to perform a wide range of tasks such as copying, moving, syncing, and encrypting files between your local system and S3 buckets or between two S3 buckets.</p><h2 id="AccessingyourS3bucketsviarclone-ConfiguringrcloneforS3buckets">Configuring <code>rclone</code> for S3 buckets</h2><p>In order to configure rclone to see your AWS S3 buckets and associated data, you will first need to load the <code>rclone</code> module.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ module load rclone/1.66.0</pre>
+</div></div><p>After loading the module, you will need to run the interactive configuration script with the following command. </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone config</pre>
+</div></div><p>Lucky for us, the people at rclone have created a very explicit document detailing the steps needed to configure an S3 bucket which can be found here: <a class="external-link" data-card-appearance="inline" href="https://rclone.org/s3/#configuration" rel="nofollow">https://rclone.org/s3/#configuration</a> </p><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>For this configuration you will <strong>need</strong> your AWS access key credentials. If you need help obtaining this information, please see our <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2971566082/Creating+and+Configuring+an+Amazon+AWS+S3+Bucket" data-linked-resource-id="2971566082" data-linked-resource-version="4" data-linked-resource-type="page">Creating and Configuring an Amazon AWS S3 Bucket</a> or AWS IAM user documentation. </p></div></div><p>The following was obtained from that document and is exactly the same process one would follow when configuring <code>rclone</code> on Talapas: </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">No remotes found, make a new one?
+n) New remote
+s) Set configuration password
+q) Quit config
+n/s/q&gt; n
+name&gt; talapasS3
+Type of storage to configure.
+Choose a number from below, or type in your own value
+[snip]
+XX / Amazon S3 Compliant Storage Providers including AWS, ...
+   \ &quot;s3&quot;
+[snip]
+Storage&gt; s3
+Choose your S3 provider.
+Choose a number from below, or type in your own value
+ 1 / Amazon Web Services (AWS) S3
+   \ &quot;AWS&quot;
+ 2 / Ceph Object Storage
+   \ &quot;Ceph&quot;
+ 3 / DigitalOcean Spaces
+   \ &quot;DigitalOcean&quot;
+ 4 / Dreamhost DreamObjects
+   \ &quot;Dreamhost&quot;
+ 5 / IBM COS S3
+   \ &quot;IBMCOS&quot;
+ 6 / Minio Object Storage
+   \ &quot;Minio&quot;
+ 7 / Wasabi Object Storage
+   \ &quot;Wasabi&quot;
+ 8 / Any other S3 compatible provider
+   \ &quot;Other&quot;
+provider&gt; 1
+Get AWS credentials from runtime (environment variables or EC2/ECS meta data if no env vars). Only applies if access_key_id and secret_access_key is blank.
+Choose a number from below, or type in your own value
+ 1 / Enter AWS credentials in the next step
+   \ &quot;false&quot;
+ 2 / Get AWS credentials from the environment (env vars or IAM)
+   \ &quot;true&quot;
+env_auth&gt; 1
+AWS Access Key ID - leave blank for anonymous access or runtime credentials.
+access_key_id&gt; XXX
+AWS Secret Access Key (password) - leave blank for anonymous access or runtime credentials.
+secret_access_key&gt; YYY
+Region to connect to.
+Choose a number from below, or type in your own value
+   / The default endpoint - a good choice if you are unsure.
+ 1 | US Region, Northern Virginia, or Pacific Northwest.
+   | Leave location constraint empty.
+   \ &quot;us-east-1&quot;
+   / US East (Ohio) Region
+ 2 | Needs location constraint us-east-2.
+   \ &quot;us-east-2&quot;
+   / US West (Oregon) Region
+ 3 | Needs location constraint us-west-2.
+   \ &quot;us-west-2&quot;
+   / US West (Northern California) Region
+ 4 | Needs location constraint us-west-1.
+   \ &quot;us-west-1&quot;
+   / Canada (Central) Region
+ 5 | Needs location constraint ca-central-1.
+   \ &quot;ca-central-1&quot;
+   / EU (Ireland) Region
+ 6 | Needs location constraint EU or eu-west-1.
+   \ &quot;eu-west-1&quot;
+   / EU (London) Region
+ 7 | Needs location constraint eu-west-2.
+   \ &quot;eu-west-2&quot;
+   / EU (Frankfurt) Region
+ 8 | Needs location constraint eu-central-1.
+   \ &quot;eu-central-1&quot;
+   / Asia Pacific (Singapore) Region
+ 9 | Needs location constraint ap-southeast-1.
+   \ &quot;ap-southeast-1&quot;
+   / Asia Pacific (Sydney) Region
+10 | Needs location constraint ap-southeast-2.
+   \ &quot;ap-southeast-2&quot;
+   / Asia Pacific (Tokyo) Region
+11 | Needs location constraint ap-northeast-1.
+   \ &quot;ap-northeast-1&quot;
+   / Asia Pacific (Seoul)
+12 | Needs location constraint ap-northeast-2.
+   \ &quot;ap-northeast-2&quot;
+   / Asia Pacific (Mumbai)
+13 | Needs location constraint ap-south-1.
+   \ &quot;ap-south-1&quot;
+   / Asia Pacific (Hong Kong) Region
+14 | Needs location constraint ap-east-1.
+   \ &quot;ap-east-1&quot;
+   / South America (Sao Paulo) Region
+15 | Needs location constraint sa-east-1.
+   \ &quot;sa-east-1&quot;
+region&gt; 1
+Endpoint for S3 API.
+Leave blank if using AWS to use the default endpoint for the region.
+endpoint&gt;
+Location constraint - must be set to match the Region. Used when creating buckets only.
+Choose a number from below, or type in your own value
+ 1 / Empty for US Region, Northern Virginia, or Pacific Northwest.
+   \ &quot;&quot;
+ 2 / US East (Ohio) Region.
+   \ &quot;us-east-2&quot;
+ 3 / US West (Oregon) Region.
+   \ &quot;us-west-2&quot;
+ 4 / US West (Northern California) Region.
+   \ &quot;us-west-1&quot;
+ 5 / Canada (Central) Region.
+   \ &quot;ca-central-1&quot;
+ 6 / EU (Ireland) Region.
+   \ &quot;eu-west-1&quot;
+ 7 / EU (London) Region.
+   \ &quot;eu-west-2&quot;
+ 8 / EU Region.
+   \ &quot;EU&quot;
+ 9 / Asia Pacific (Singapore) Region.
+   \ &quot;ap-southeast-1&quot;
+10 / Asia Pacific (Sydney) Region.
+   \ &quot;ap-southeast-2&quot;
+11 / Asia Pacific (Tokyo) Region.
+   \ &quot;ap-northeast-1&quot;
+12 / Asia Pacific (Seoul)
+   \ &quot;ap-northeast-2&quot;
+13 / Asia Pacific (Mumbai)
+   \ &quot;ap-south-1&quot;
+14 / Asia Pacific (Hong Kong)
+   \ &quot;ap-east-1&quot;
+15 / South America (Sao Paulo) Region.
+   \ &quot;sa-east-1&quot;
+location_constraint&gt; 1
+Canned ACL used when creating buckets and/or storing objects in S3.
+For more info visit https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl
+Choose a number from below, or type in your own value
+ 1 / Owner gets FULL_CONTROL. No one else has access rights (default).
+   \ &quot;private&quot;
+ 2 / Owner gets FULL_CONTROL. The AllUsers group gets READ access.
+   \ &quot;public-read&quot;
+   / Owner gets FULL_CONTROL. The AllUsers group gets READ and WRITE access.
+ 3 | Granting this on a bucket is generally not recommended.
+   \ &quot;public-read-write&quot;
+ 4 / Owner gets FULL_CONTROL. The AuthenticatedUsers group gets READ access.
+   \ &quot;authenticated-read&quot;
+   / Object owner gets FULL_CONTROL. Bucket owner gets READ access.
+ 5 | If you specify this canned ACL when creating a bucket, Amazon S3 ignores it.
+   \ &quot;bucket-owner-read&quot;
+   / Both the object owner and the bucket owner get FULL_CONTROL over the object.
+ 6 | If you specify this canned ACL when creating a bucket, Amazon S3 ignores it.
+   \ &quot;bucket-owner-full-control&quot;
+acl&gt; 1
+The server-side encryption algorithm used when storing this object in S3.
+Choose a number from below, or type in your own value
+ 1 / None
+   \ &quot;&quot;
+ 2 / AES256
+   \ &quot;AES256&quot;
+server_side_encryption&gt; 1
+The storage class to use when storing objects in S3.
+Choose a number from below, or type in your own value
+ 1 / Default
+   \ &quot;&quot;
+ 2 / Standard storage class
+   \ &quot;STANDARD&quot;
+ 3 / Reduced redundancy storage class
+   \ &quot;REDUCED_REDUNDANCY&quot;
+ 4 / Standard Infrequent Access storage class
+   \ &quot;STANDARD_IA&quot;
+ 5 / One Zone Infrequent Access storage class
+   \ &quot;ONEZONE_IA&quot;
+ 6 / Glacier storage class
+   \ &quot;GLACIER&quot;
+ 7 / Glacier Deep Archive storage class
+   \ &quot;DEEP_ARCHIVE&quot;
+ 8 / Intelligent-Tiering storage class
+   \ &quot;INTELLIGENT_TIERING&quot;
+ 9 / Glacier Instant Retrieval storage class
+   \ &quot;GLACIER_IR&quot;
+storage_class&gt; 1
+Remote config
+Configuration complete.
+Options:
+- type: s3
+- provider: AWS
+- env_auth: false
+- access_key_id: XXX
+- secret_access_key: YYY
+- region: us-east-1
+- endpoint:
+- location_constraint:
+- acl: private
+- server_side_encryption:
+- storage_class:
+Keep this &quot;remote&quot; remote?
+y) Yes this is OK
+e) Edit this remote
+d) Delete this remote
+y/e/d&gt;y</pre>
+</div></div><p>After finishing the <code>rclone config</code> process, you should now be able to see the buckets associated with the newly configured remote. </p><p>You can verify this by running <code>rclone lsd &lt;remote-name&gt;:</code>. An example is shown below: </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[flopez2@login1 rclone]$ rclone lsd talapasS3:
+          -1 2024-11-25 14:54:22        -1 mytalapastestbucket
+[flopez2@login1 rclone]$</pre>
+</div></div><p>This output should match the buckets that can be seen from your AWS S3 console:</p><span class="confluence-embedded-file-wrapper image-center-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image image-center" alt="image-20241127-225342.png" width="760" src="https://hpcrcf.atlassian.net/wiki/download/attachments/3176628226/image-20241127-225342.png?api=v2"></span><h2 id="AccessingyourS3bucketsviarclone-NextSteps:">Next Steps: </h2><p>From here, you can now see files associated with each configured bucket, move files from the S3 onto Talapas, or move data between buckets on S3. Below are a few examples of moving (very simple data) from S3 to Talapas. </p><p><strong>Example: </strong></p><p>I can perform an <code>ls</code> command on my bucket to see the contents. In my case its only one file. </p><p>Talapas view: </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[flopez2@login1 rclone]$ rclone ls talapasS3:mytalapastestbucket
+      299 test_file.txt
+[flopez2@login1 rclone]</pre>
+</div></div><p>AWS S3 Console view: </p><span class="confluence-embedded-file-wrapper image-center-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image image-center" alt="image-20241127-230644.png" width="760" src="https://hpcrcf.atlassian.net/wiki/download/attachments/3176628226/image-20241127-230644.png?api=v2"></span><p>From here I can copy the entire bucket (one file in the case) from S3 to Talapas into my current directory with <code>rclone move s3:&lt;bucket_name&gt;/&lt;directory_path&gt; &lt;destination_path&gt;</code>. </p><p>An example of this can be seen below:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[flopez2@login1 rclone]$ rclone copy talapasS3:mytalapastestbucket .
+[flopez2@login1 rclone]$ ls
+test_file.txt
+[flopez2@login1 rclone]$</pre>
+</div></div><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p><code>.</code> means current directory which in my case is <code>/home/flopez2/test-module/rclone/</code></p></div></div><p>I now have successfully moved all the data in my S3 bucket onto Talapas. </p><h3 id="AccessingyourS3bucketsviarclone-Optionflagsyoumightuseinconjunctionwithrclonecopy:">Option flags you might use in conjunction with <code>rclone copy</code>:</h3><ul><li><p><code>--progress</code>: Show a progress bar during the upload.</p></li><li><p><code>--dry-run</code>: Test the command without actually copying the file.</p></li><li><p><code>--verbose</code>: Show detailed information about the upload process.</p></li></ul><h4 id="AccessingyourS3bucketsviarclone-ExamplewithOptions:">Example with Options:</h4><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ rclone copy /path/to/local/file s3:&lt;bucket_name&gt;/&lt;destination_path&gt; --progress --verbose</pre>
+</div></div><p />
+</body>
+</html>

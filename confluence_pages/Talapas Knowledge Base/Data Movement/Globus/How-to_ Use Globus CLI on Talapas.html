@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-to: Use Globus CLI on Talapas</title></head>
+<body>
+<h1>How-to: Use Globus CLI on Talapas</h1>
+<p>Globus CLI is installed on Talapas and can be used as an alternative to the webapp, <a class="external-link" href="http://app.globus.org" rel="nofollow">app.globus.org</a>, and to programmatically initiate file transfers. This wiki how-to article walks through how to use Globus CLI on a Talapas login node. It assume you already have source and destination shares setup. </p><p>In this example I’ll use a Globus share that I have created on the ‘Talapas’ endpoint that is mapped to a subdirectory within my home directory on Talapas and the ‘UO - Information Services’ endpoint where I have requested storage and a corresponding Globus share.</p><h2 id="How-to:UseGlobusCLIonTalapas-Instructions">Instructions</h2><p></p><ul><li><p>On a login node, load python3</p></li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">module load globus</pre>
+</div></div><ul><li><p>Login to Globus</p></li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[marka@login1 ~]$ globus login
+Please authenticate with Globus here:
+------------------------------------
+https://auth.globus.org/v2/oauth2/authorize?client_id=b6d480cb-fb69-486b-84e5-c46d22554d6b&amp;redirect_uri=https%3A%2F%2Fauth.globus.org%2Fv2%2Fweb%2Fauth-code&amp;scope=openid+profile+email+urn%3Aglobus%3Aauth%3Ascope%3Aauth.globus.org%3Aview_identity_set+urn%3Aglobus%3Aauth%3Ascope%3Atransfer.api.globus.org%3Aall&amp;state=_default&amp;response_type=code&amp;access_type=offline&amp;prompt=login
+------------------------------------
+
+Enter the resulting Authorization Code here: &lt;xxxxxxxxxxxxxxxxxx&gt;
+
+You have successfully logged in to the Globus CLI!
+
+You can check your primary identity with
+  globus whoami
+
+For information on which of your identities are in session use
+  globus session show
+
+Logout of the Globus CLI with
+  globus logout</pre>
+</div></div><ul><li><p>Discover the source endpoint share ID. This is my globus share on Talapas</p></li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[marka@login1 ~]$ globus endpoint search &#39;Talapas&#39;
+ID                                   | Owner             | Display Name
+------------------------------------ | ----------------- | ----------------
+...
+adc038d8-0fcb-11ea-8a67-0e35e66293c2 | marka@uoregon.edu | Talapas_marka
+...</pre>
+</div></div><ul><li><p> Discover the destination endpoint ID. This is the UO - Information Services endpoint top level share. <em>(This endpoint has since been deprecated but the process is the same for other endpoints)</em></p></li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[marka@login1 marka_globusEP]$ globus endpoint search &#39;UO - Information Services&#39;
+ID                                   | Owner                | Display Name
+------------------------------------ | -------------------- | -------------------------
+8fcb5320-1b71-11e9-9f9f-0a06afd4a22e | uoregon@globusid.org | UO - Information Services</pre>
+</div></div><ul><li><p>Create variables for each endpoint ID for ease of use and list the contents of each. ep1 is Talapas and ep2 is UO - Information Services</p></li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[marka@login1 ~]$ ep1=adc038d8-0fcb-11ea-8a67-0e35e66293c2
+[marka@login1 ~]$ ep2=8fcb5320-1b71-11e9-9f9f-0a06afd4a22e
+[marka@login1 ~]$ globus ls $ep1
+mk_script_for_Talapas.R
+[marka@login1 ~]$ globus ls $ep2
+testu/
+testf</pre>
+</div></div><ul><li><p>The same contents viewed in the Globus web app</p></li></ul><span class="confluence-embedded-file-wrapper image-center-wrapper"><img class="confluence-embedded-image image-center" src="https://hpcrcf.atlassian.net/wiki/download/attachments/2755757340/Screen%20Shot%202019-11-26%20at%202.37.33%20PM.png?api=v2"></span><ul><li><p>Initiate a single file transfer from the Globus CLI</p></li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[marka@login1 ~]$ globus transfer $ep1:/mk_script_for_Talapas.R $ep2:/globus/marka/mk_script_for_Talapas.R
+Message: The transfer has been accepted and a task has been created and queued for execution
+Task ID: b3ad3038-109e-11ea-bea0-02fcc9cdd752</pre>
+</div></div><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Note: The UO - Information Services endpoint ID, stored in $ep2,  refers to “/”. You have to specify the full path to your individual share on the endpoint, e.g. “$ep2:/globus/marka”</p><p>At initial login through the web app to the UO - Information Services endpoint, your Path is displayed as “/~/”. If you wish, you can use the up arrow to navigate up the directory hierarchy then back  down into your individual share to display the actual Path.</p></div></div><ul><li><p>New contents of the destination endpoint showing the new file, mk_script_for_Talapas.R.</p></li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[marka@login1 ~]$ globus ls $ep2
+testu/
+mk_script_for_Talapas.R
+testf</pre>
+</div></div><ul><li><p>Contents of the Globus web app file-transfer view showing the full path to my share on the UO - Information Services endpoint as well as new file ‘mk_script_for_Talapas.R’ successfully transferred.</p></li></ul><span class="confluence-embedded-file-wrapper image-center-wrapper"><img class="confluence-embedded-image image-center" src="https://hpcrcf.atlassian.net/wiki/download/attachments/2755757340/Screen%20Shot%202019-11-26%20at%202.58.46%20PM.png?api=v2"></span><p /><p /><p>Use <code>globus --help</code> for a basic help list. More examples can be found here: <a class="external-link" href="https://docs.globus.org/cli/examples/" rel="nofollow">https://docs.globus.org/cli/examples/</a></p><p>As well as the full CLI command reference: <a class="external-link" href="https://docs.globus.org/cli/reference/" rel="nofollow">https://docs.globus.org/cli/reference/</a></p><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Look into the globus transfer reference page for information on the command line options available, <a class="external-link" href="https://docs.globus.org/cli/reference/transfer/" rel="nofollow">https://docs.globus.org/cli/reference/transfer/</a></p><p>In particular ‘--sync-level’, ‘--recursive’</p></div></div>
+</body>
+</html>

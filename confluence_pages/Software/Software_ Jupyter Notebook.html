@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Software: Jupyter Notebook</title></head>
+<body>
+<h1>Software: Jupyter Notebook</h1>
+<div class="confluence-information-macro confluence-information-macro-information"><p class="title">Note</p><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Most users will find it far easier to start Jupyter using <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757670/Open+OnDemand" data-linked-resource-id="2755757670" data-linked-resource-version="7" data-linked-resource-type="page">Open OnDemand</a> instead.  This procedure still works, but is rather involved, and has few advantages.</p></div></div><p><br/></p><p><a class="external-link" href="https://jupyter.org" rel="nofollow">Jupyter Notebook</a> (and its new incarnation <a class="external-link" href="http://jupyterlab.readthedocs.io/en/stable/" rel="nofollow">JupyterLab</a>) is a web application that allows you to create and share documents that contain live code, equations, visualizations and narrative text.  Its uses include: data cleaning and transformation, numerical simulation, statistical modeling, data visualization, machine learning, and much more.</p><p>Jupyter can be installed on Windows, MacOS, and Linux PCs, and many users use it on their local machines.  For more demanding analysis, Jupyter can be run on Talapas, providing access to more RAM, faster CPUs, and the Talapas filesystem.</p><p>The Jupyter interface runs in a web browser, and this browser talks to a back-end &quot;kernel&quot;, which is an interpreter for a programming language like Python or R.  There are several ways to make this happen on our cluster.  Here we document one method that is fairly simple, general, and secure.</p><h1 id="Software:JupyterNotebook-InitialSetup">Initial Setup</h1><p>First, you will want to determine which version of Jupyter to run.  For almost all users, the tensorflow (Python3) version is best.  This provides access to Python 3 and R.  If you need Python 2, <code>anaconda2</code> is the best choice.  Whichever module you choose, load the same one now and in the SLURM script below.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">module load tensorflow</pre>
+</div></div><p>Next, if you've not run <code>jupyter</code> before, you'll want to run this command</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">jupyter notebook --generate-config</pre>
+</div></div><p>This will create a configuration file in <code>~/.jupyter</code>.  You can edit this if needed, though most users will not.  It also prepares us for the next step, which is to set a web password.  Run the command below to do that.  <strong>Do not use your Talapas password here.  </strong>Choose a password you don't use anywhere else.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">jupyter notebook password</pre>
+</div></div><h2 id="Software:JupyterNotebook-CreateaSLURMscript">Create a SLURM script</h2><p>Next we need to create an <code>sbatch</code> script to start the Jupyter server.  You'll need a directory for your Jupyter notebooks, and it's probably easy to place this there.  Copy the contents below into a file named <code>jupyter.sbatch</code>, for example.</p><p>The SLURM parameters given are suitable for small-scale usage.  Edit them as needed, or override them on the <code>sbatch</code> command-line.  Unless you are using special parallelization libraries, Jupyter will not benefit from multiple CPUs.</p><p>In order to set up the required port forwarding, two port numbers need to be chosen.  In the script below, they're chosen randomly.  Alternatively you could stick with fixed ports, for convenience.</p><p>At the bottom of the script, modules are loaded and <code>jupyter</code> is invoked.  Edit these as needed.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>jupyter.sbatch</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash
+
+#SBATCH --account=&lt;youraccount&gt;
+#SBATCH --partition=interactive
+#SBATCH --cpus-per-task=1
+#SBATCH --mem-per-cpu=4G
+#SBATCH --time 0-4:00:00
+#SBATCH --job-name jupyter
+#SBATCH --output jupyter-%J.log
+
+case $(hostname) in
+    talapas-ln*) echo &#39;this script should be run with sbatch&#39;; exit 1;; 
+esac
+
+# work around jupyter bug
+unset XDG_RUNTIME_DIR
+
+# The ports need to be not otherwise in use.  The &#39;shuf&#39; command can
+# be used to choose ports at random, which almost always works.  Or,
+# for convenience, you can choose a fixed port within the given range
+# (8000 to 64000), though this may collide more often.
+port=$(shuf -i8000-64000 -n1)
+# port=12345
+
+hostport=$(shuf -i8000-64000 -n1)
+# hostport=12345
+
+node=$(hostname -s)
+user=$(whoami)
+
+loginnode=${SLURM_SUBMIT_HOST:?&#39;error: you must use sbatch to submit this script&#39;}.uoregon.edu
+
+# print tunneling instructions to above output log
+cat &lt;&lt;EOF
+##########################################################
+
+For MacOS or Linux, use this command to create SSH tunnel:
+
+    ssh -N -L localhost:${port}:${node}:${hostport} ${user}@${loginnode}
+
+For Windows/MobaXterm, use this info:
+
+    Forwarded port: ${port}
+    Remote server: ${node}
+    Remote port: ${hostport}
+    SSH server: ${loginnode}
+    SSH login: ${user}
+    SSH port: 22
+
+Then use this URL to access Jupyter (NOT the one in the log below):
+
+    http://localhost:${port}
+
+##########################################################
+EOF
+
+module purge
+
+# uncomment just one: tensorflow is a good start for most purposes
+module load tensorflow
+# module load tensorflow2
+# module load anaconda3
+# module load python3
+# module load anaconda2
+# module load python2
+
+# uncomment just one: lab is the new interface, but otherwise compatible with notebook
+jupyter lab --no-browser --port=${hostport} --port-retries=0 --ip=&#39;*&#39; --NotebookApp.shutdown_no_activity_timeout=600
+# jupyter notebook --no-browser --port=${hostport} --port-retries=0 --ip=&#39;*&#39; --NotebookApp.shutdown_no_activity_timeout=600</pre>
+</div></div><h1 class="auto-cursor-target" id="Software:JupyterNotebook-StartingaJupyterSLURMjobandSession">Starting a Jupyter SLURM job and Session</h1><p class="auto-cursor-target">To start a session, <code>cd</code> to your Jupyter directory and submit the SLURM script.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">sbatch jupyter.sbatch</pre>
+</div></div><p class="auto-cursor-target">Once the job starts, port information information will be provided in the job output log (<code>jupyter-&lt;jobid&gt;.log</code>).  At this point, you will need to start port forwarding from your local PC to the compute node.  If your local PC runs MacOS or Linux, open a terminal and run the provided <code>ssh</code> command.  If your local PC runs Windows, you will need to start forwarding via whatever means your SSH client provides.  If you're using MobaXterm, go to the <em>Tools</em> menu, choose <em>MobaSSHTunnel</em>, and follow the instructions.</p><p class="auto-cursor-target">After port forwarding is started, you can then visit the provided URL to access Jupyter.</p><h1 class="auto-cursor-target" id="Software:JupyterNotebook-EndingaJupyterSessionandSLURMjob">Ending a Jupyter Session and SLURM job</h1><p class="auto-cursor-target">When you're done with Jupyter, you'll want your SLURM job to terminate.  There are several ways that this can happen.</p><ol><li class="auto-cursor-target">If your job hits the time limit specified with the <code>--time</code> flag, it will be killed by the SLURM scheduler.</li><li class="auto-cursor-target">You can manually kill it with the <code>scancel</code> command.</li><li class="auto-cursor-target">If you kill all of your Jupyter kernels and terminals, <code>jupyter</code> will exit by itself after ten minutes, as long as you have included the <code>shutdown_no_activity_timeout</code> flag as above.</li><li class="auto-cursor-target">Some versions of Jupyter have a <em>Quit</em> button on the web page that you can press to kill the server.</li></ol><p>You should use some combination of these methods to make sure that your job doesn't sit idle for long periods, as this prevents other users from making use of its resources.</p>
+</body>
+</html>

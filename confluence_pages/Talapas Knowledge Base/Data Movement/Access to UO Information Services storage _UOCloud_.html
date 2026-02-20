@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Access to UO Information Services storage (UOCloud)</title></head>
+<body>
+<h1>Access to UO Information Services storage (UOCloud)</h1>
+<style type='text/css'>/*<![CDATA[*/
+div.rbtoc1771547272676 {padding: 0px;}
+div.rbtoc1771547272676 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1771547272676 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1771547272676'>
+<ul class='toc-indentation'>
+<li><a href='#AccesstoUOInformationServicesstorage(UOCloud)-RequestUOCloudstorage'>Request UOCloud storage</a></li>
+<li><a href='#AccesstoUOInformationServicesstorage(UOCloud)-Access/uocloud'>Access /uocloud</a></li>
+<li><a href='#AccesstoUOInformationServicesstorage(UOCloud)-Datatransfer'>Data transfer</a></li>
+<li><a href='#AccesstoUOInformationServicesstorage(UOCloud)-rsyncscriptexample'>rsync script example</a></li>
+<li><a href='#AccesstoUOInformationServicesstorage(UOCloud)-cronexample'>cron example</a></li>
+</ul>
+</div><p>RACS has provided access to UO Information Services (IS) storage (UOCloud) from Talapas. This makes available a lower cost and lower performance storage tier for research data management needs. UOCloud is not intended for use as a data target or destination with jobs on the cluster and is therefore not available on compute nodes.</p><h3 id="AccesstoUOInformationServicesstorage(UOCloud)-RequestUOCloudstorage">Request UOCloud storage</h3><p>Visit the IS service portal, <a class="external-link" href="https://service.uoregon.edu/TDClient/2030/Portal/Requests/ServiceDet?ID=18714&amp;SIDs=3235" rel="nofollow">https://service.uoregon.edu/TDClient/2030/Portal/Requests/ServiceDet?ID=18714&amp;SIDs=3235</a></p><p>Click the ‘Request Help’ button to open a ticket</p><p>In the ticket, enter the following:</p><ul><li><p>What Type of Storage Do You Need? </p><ul><li><p>select ‘<em><strong>Server Attached Storage (SMB, NFS, iSCSI)</strong></em>'</p></li></ul></li><li><p>What do you need help with? </p><ul><li><p>select '<em><strong>New storage allocation</strong></em>’</p></li></ul></li><li><p>Storage name? </p><ul><li><p><em><strong>enter your PIRG</strong></em></p></li></ul></li><li><p>Storage access method? </p><ul><li><p><em><strong>select NFS</strong></em> </p></li></ul></li><li><p>Storage size? </p><ul><li><p><em><strong>enter size in TB</strong></em></p></li></ul></li><li><p>Export client IP netmask? </p><ul><li><p><em><strong>enter 10.223.40.6/27</strong></em></p></li></ul></li><li><p>Storage snapshots? </p><ul><li><p><em><strong>Yes</strong></em></p></li></ul></li><li><p>Index? </p><ul><li><p><em><strong>enter your billing index</strong></em></p></li></ul></li><li><p>Confirm Requirements</p><ul><li><p><em><strong>click the check box</strong></em></p></li></ul></li><li><p>Description</p><ul><li><p><em><strong>enter ‘Talapas’</strong></em></p></li></ul></li></ul><h3 id="AccesstoUOInformationServicesstorage(UOCloud)-Access/uocloud">Access /uocloud</h3><p>UOCloud mount points are available on the data transfer node dtn01 at <code>/uocloud/&lt;pirg&gt;</code></p><p>Login to dtn01 is available from the Talapas login nodes through <code>ssh</code>. On dtn01 standard Linux tools such as <code>cp</code>, <code>mv</code>, and <code>rsync</code> are available to use to transfer data movement between Talapas storage <code>/gpfs</code> and UOCloud storage <code>/uocloud</code></p><h3 id="AccesstoUOInformationServicesstorage(UOCloud)-Datatransfer">Data transfer</h3><p>Copy or move data from the CLI or a script. Working with a large amount of data takes time. When running your data transfer commands interactivly through the CLI avoid network disconnects interrupting your file transfers by wrapping your shell session in a persistent session with <code>screen</code> or a similar utility. </p><p>Simple screen commands,</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">#create a new session and attach to it
+$ screen -S &lt;name&gt; 
+#detach from screen session
+$ &lt;cntl&gt; &lt;a&gt;&lt;d&gt; 
+#show your screen sessions
+$ screen -ls 
+#attach to a session
+screen -r &lt;name&gt; 
+#delete session, while inside the session 
+$ exit</pre>
+</div></div><p>See <code>man screen</code></p><p>For example, create a screen session, run an rsync command, then detach from the session while the rsync runs,</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ screen -S myscreen
+$ rsync ...
+$ &lt;cntl&gt; &lt;a&gt;&lt;d&gt;</pre>
+</div></div><h3 id="AccesstoUOInformationServicesstorage(UOCloud)-rsyncscriptexample">rsync script example</h3><p>Here is an example script, we’ll call it <code>rsyncjob.sh</code>,</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash
+
+#
+# example script to rsync files to /uocloud
+#
+
+#check the host and only run on dtn01
+whathost=$(hostname -s)
+if [ &quot;$whathost&quot; != &quot;dtn01&quot; ]; then
+  echo &quot;Usage: this script runs from dtn01 only, exiting...&quot;
+  exit 1
+fi
+
+#capture date for the log file
+thedate=$(date +%y%m%d%H%M)
+logfile=&quot;/projects/pirg/cron/rsyncjob.sh.out.$thedate&quot;
+
+#variables for rsync source and destination
+sourcepath=&quot;/projects/pirg/5GB-in-small-files/&quot;
+destpath=&quot;/uocloud/pirg/testdir/5GB-in-small-files/&quot;
+
+#check that /uocloud/dir is mounted
+if [ ! -d &quot;$destpath&quot; ]; then
+  echo &quot;$destpath is not mounted, exiting...&quot;
+  exit 1
+fi
+
+#rsync files, send output to the log file
+/usr/bin/rsync -axv &quot;$sourcepath&quot; &quot;$destpath&quot; &gt; $logfile 2&gt;&amp;1
+
+echo &quot;All done.&quot;
+exit 0</pre>
+</div></div><p>See <code>man rsync</code> for an explanation of the options as well as more examples.</p><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>rsync: include the trailing slash “/” on both source and destination directories. Makes the syntax easier to remember and gives the most desired behavior with rsync. For a deeper explanation, see man rsync </p></div></div><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Best practice: redirect output to a log file so you can validate output and review any errors (2&gt;&amp;1 captures stderr and sends it to the logfile as well) </p></div></div><p>Login to dtn01 from a login node</p><p>Run the rsync script on dtn01 for the initial copy of the data to UOCloud</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[user@dtn01 cron]$ ./rsyncjob.sh
+sending incremental file list
+...
+sent 5,001,353,727 bytes  received 40,761 bytes  52,370,622.91 bytes/sec
+total size is 5,000,000,000  speedup is 1.00</pre>
+</div></div><h3 id="AccesstoUOInformationServicesstorage(UOCloud)-cronexample">cron example</h3><p>On dtn01 you can create a crontab entry to trigger your rsync script.</p><p>Simple cron commands,</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">#open your crontab for editing using the editor set in your environment, most likely vi
+$ crontab -e 
+#list the contents of your crontab, if it exists
+$ crontab -l </pre>
+</div></div><p>In a <code>crontab</code> each line is made up of two parts, 1) when to run and 2) what to run. For example,</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">#part 1, run at 2:01pm
+#part 2, run the command, &#39;echo &quot;hello&quot; &gt; /projects/pirg/hello.txt&#39;
+1 14 * * * echo &quot;hello&quot; &gt; /projects/pirg/hello.txt 2&gt;&amp;1</pre>
+</div></div><p>See the wikipedia page on cron, <a class="external-link" data-card-appearance="inline" href="https://en.wikipedia.org/wiki/Cron" rel="nofollow">https://en.wikipedia.org/wiki/Cron</a> </p><p>For example on dtn01,</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">[user@dtn01 ~]$ crontab -l
+#rsync example
+#run at 1:20pm every Sunday
+#run the command, rsyncjob.sh
+20 13 * * 6 /projects/pirg/cron/rsyncjob.sh &gt; /projects/pirg/cron/rsyncjob.cron.out 2&gt;&amp;1</pre>
+</div></div><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Best practice: redirect output from your crontab to a log file so you can validate output and review any errors.</p></div></div><p />
+</body>
+</html>

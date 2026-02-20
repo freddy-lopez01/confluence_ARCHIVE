@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-to Run an X11 application</title></head>
+<body>
+<h1>How-to Run an X11 application</h1>
+<p>A wrapper script has been created to run X11 applications, called <code>idev</code> (interactive-development), or nicknamed <code>xrun</code>.  This has been installed into <code>/usr/local/bin</code> on login and compute nodes.</p><p>To use it, do the following steps:</p><ol><li>Install an X11 server on your desktop or laptop, e.g. &quot;Xming&quot; on Windows, or &quot;XQuartz&quot; on MacOS. </li><li><code>SSH</code> to one of the Talapas login nodes (<code>talapas-ln1.uoregon.edu</code>) with X11 forwarding enabled:<ol><li>If using the Putty <code>SSH</code> client on Windows, make sure that the X11 forwarding box is checked.</li><li>If using MacOS or Linux, connect using <code>ssh -Y</code></li></ol></li><li>Once on a Talapas login node, you have two options available, <code>xrun</code> or <code>srun</code>.<ol><li>DEPRECATED: Using <code>xrun</code>, you can pass many of the same arguments to <code>xrun</code> as you can to <code>srun</code>.</li><li>Using <code>srun</code>, use the <code>--x11</code> flag (available in the Slurm 17.11 module)</li></ol></li><li>Launch your X11 application, e.g. type <code>xclock</code></li></ol><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence"># I believe this is deprecated.  Use srun instead.
+xrun -N1 -n1 --time=02:00:00</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence">srun -A hpcrcf -N1 -n1 --time=02:00:00 --x11 --pty bash -i</pre>
+</div></div><p><br/></p><p><br/></p><p><br/></p><p><br/></p>
+</body>
+</html>

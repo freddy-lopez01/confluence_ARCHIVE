@@ -1,0 +1,198 @@
+Talapas Knowledge Base: https://hpcrcf.atlassian.net/wiki/spaces/TW/overview
+Release Notes for the new Talapas2 (2024): https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758386/Release+Notes+for+the+new+Talapas2+2024
+FAQs: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756285/FAQs
+  FAQ: General Questions: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756325/FAQ+General+Questions
+  FAQ: Why is my SLURM job not running?: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756358/FAQ+Why+is+my+SLURM+job+not+running
+How-to articles: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756444/How-to+articles
+  How to Login to Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756485/How+to+Login+to+Talapas
+  How-to Submit a MPI Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756676/How-to+Submit+a+MPI+Job
+  How-to Submit an OpenMP Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756791/How-to+Submit+an+OpenMP+Job
+  How-to Submit a Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756568/How-to+Submit+a+Job
+  How-to Start an Interactive Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756536/How-to+Start+an+Interactive+Job
+  How-to Submit a GPU Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756602/How-to+Submit+a+GPU+Job
+  How-to Submit a Hybrid Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756637/How-to+Submit+a+Hybrid+Job
+  How-to Use the preempt Partition: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756724/How-to+Use+the+preempt+Partition
+  How-to Submit an Array Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756758/How-to+Submit+an+Array+Job
+  How-to Run an X11 application: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756828/How-to+Run+an+X11+application
+  How-to Use LMOD: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756856/How-to+Use+LMOD
+  How-to view Talapas compute usage: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757387/How-to+view+Talapas+compute+usage
+  How-to Use Tensorflow/Keras on Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757418/How-to+Use+Tensorflow+Keras+on+Talapas
+  How-to run MATLAB: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757462/How-to+run+MATLAB
+  How-to run Mathematica: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757503/How-to+run+Mathematica
+  How-to: Using R via the terminal: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2921693187/How-to+Using+R+via+the+terminal
+  How-To: Creating personalized conda environments: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2916614147/How-To+Creating+personalized+conda+environments
+  How-to: Sharing/exporting conda environments: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3037134854/How-to+Sharing+exporting+conda+environments
+  How-to: Use VSCode to Connect to Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3068887048/How-to+Use+VSCode+to+Connect+to+Talapas
+  How-To: Installing R and R packages using conda: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3088187436/How-To+Installing+R+and+R+packages+using+conda
+  How-To: Tracking Submitted Job Status: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3154837510/How-To+Tracking+Submitted+Job+Status
+  How-To: Running Alphafold3 on Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3273261059/How-To+Running+Alphafold3+on+Talapas
+Open OnDemand: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757670/Open+OnDemand
+Software: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757873/Software
+  Singularity: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757927/Singularity
+    How to create a singularity container (STUB): https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757957/How+to+create+a+singularity+container+STUB
+    How to run a container: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757985/How+to+run+a+container
+  Software: Jupyter Notebook: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758015/Software+Jupyter+Notebook
+  Software: SAS: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758051/Software+SAS
+  Software: Stata: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758080/Software+Stata
+  Software: Python (Python2 and Python3): https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758123/Software+Python+Python2+and+Python3
+  Software: Gaussian: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758152/Software+Gaussian
+  Software Issues in a Multi-User/HPC Environment: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758185/Software+Issues+in+a+Multi-User+HPC+Environment
+Data Movement: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756129/Data+Movement
+  Access to UO Information Services storage (UOCloud): https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756181/Access+to+UO+Information+Services+storage+UOCloud
+  Dropbox access using rclone: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756223/Dropbox+access+using+rclone
+  Globus: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756888/Globus
+    How-to: Login to the Talapas Globus endpoint: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757043/How-to+Login+to+the+Talapas+Globus+endpoint
+    How-to: Transfer files between Globus endpoints: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757193/How-to+Transfer+files+between+Globus+endpoints
+    How-to: Install Globus Connect Personal: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756915/How-to+Install+Globus+Connect+Personal
+    How-to: Enable Globus Plus: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756947/How-to+Enable+Globus+Plus
+    How-to: Create a Globus Guest Collection: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757104/How-to+Create+a+Globus+Guest+Collection
+    How-to: Install Globus CLI: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757302/How-to+Install+Globus+CLI
+    How-to: Use Globus CLI on Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757340/How-to+Use+Globus+CLI+on+Talapas
+  AWS S3: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3176792065/AWS+S3
+    Accessing your S3 buckets via rclone: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3176628226/Accessing+your+S3+buckets+via+rclone
+    Creating and Configuring an Amazon AWS S3 Bucket: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2971566082/Creating+and+Configuring+an+Amazon+AWS+S3+Bucket
+    Mounting your S3 Bucket to your filesystem: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2971140108/Mounting+your+S3+Bucket+to+your+filesystem
+    Accessing your S3 files via awscli: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2971336710/Accessing+your+S3+files+via+awscli
+  Google Drive access using rclone: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756255/Google+Drive+access+using+rclone
+  Managing Project Permissions: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2767126529/Managing+Project+Permissions
+Storage: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756394/Storage
+Quick Start Guide: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757568/Quick+Start+Guide
+Partition List: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757624/Partition+List
+SLURM: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757724/SLURM
+PIRGs: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757773/PIRGs
+  Research PIRG: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757815/Research+PIRG
+  Class PIRG: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757843/Class+PIRG
+Scheduled Maintenance Windows: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758198/Scheduled+Maintenance+Windows
+Directory Structure: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758286/Directory+Structure
+Memory: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758330/Memory
+Data Movement: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756129/Data+Movement
+Access to UO Information Services storage (UOCloud): https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756181/Access+to+UO+Information+Services+storage+UOCloud
+Dropbox access using rclone: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756223/Dropbox+access+using+rclone
+Globus: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756888/Globus
+  How-to: Login to the Talapas Globus endpoint: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757043/How-to+Login+to+the+Talapas+Globus+endpoint
+  How-to: Transfer files between Globus endpoints: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757193/How-to+Transfer+files+between+Globus+endpoints
+  How-to: Install Globus Connect Personal: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756915/How-to+Install+Globus+Connect+Personal
+  How-to: Enable Globus Plus: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756947/How-to+Enable+Globus+Plus
+  How-to: Create a Globus Guest Collection: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757104/How-to+Create+a+Globus+Guest+Collection
+  How-to: Install Globus CLI: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757302/How-to+Install+Globus+CLI
+  How-to: Use Globus CLI on Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757340/How-to+Use+Globus+CLI+on+Talapas
+AWS S3: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3176792065/AWS+S3
+  Accessing your S3 buckets via rclone: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3176628226/Accessing+your+S3+buckets+via+rclone
+  Creating and Configuring an Amazon AWS S3 Bucket: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2971566082/Creating+and+Configuring+an+Amazon+AWS+S3+Bucket
+  Mounting your S3 Bucket to your filesystem: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2971140108/Mounting+your+S3+Bucket+to+your+filesystem
+  Accessing your S3 files via awscli: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2971336710/Accessing+your+S3+files+via+awscli
+Google Drive access using rclone: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756255/Google+Drive+access+using+rclone
+Managing Project Permissions: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2767126529/Managing+Project+Permissions
+Access to UO Information Services storage (UOCloud): https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756181/Access+to+UO+Information+Services+storage+UOCloud
+Dropbox access using rclone: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756223/Dropbox+access+using+rclone
+Google Drive access using rclone: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756255/Google+Drive+access+using+rclone
+FAQs: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756285/FAQs
+FAQ: General Questions: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756325/FAQ+General+Questions
+FAQ: Why is my SLURM job not running?: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756358/FAQ+Why+is+my+SLURM+job+not+running
+FAQ: General Questions: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756325/FAQ+General+Questions
+FAQ: Why is my SLURM job not running?: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756358/FAQ+Why+is+my+SLURM+job+not+running
+Storage: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756394/Storage
+How-to articles: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756444/How-to+articles
+How to Login to Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756485/How+to+Login+to+Talapas
+How-to Submit a MPI Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756676/How-to+Submit+a+MPI+Job
+How-to Submit an OpenMP Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756791/How-to+Submit+an+OpenMP+Job
+How-to Submit a Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756568/How-to+Submit+a+Job
+How-to Start an Interactive Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756536/How-to+Start+an+Interactive+Job
+How-to Submit a GPU Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756602/How-to+Submit+a+GPU+Job
+How-to Submit a Hybrid Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756637/How-to+Submit+a+Hybrid+Job
+How-to Use the preempt Partition: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756724/How-to+Use+the+preempt+Partition
+How-to Submit an Array Job: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756758/How-to+Submit+an+Array+Job
+How-to Run an X11 application: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756828/How-to+Run+an+X11+application
+How-to Use LMOD: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756856/How-to+Use+LMOD
+How-to view Talapas compute usage: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757387/How-to+view+Talapas+compute+usage
+How-to Use Tensorflow/Keras on Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757418/How-to+Use+Tensorflow+Keras+on+Talapas
+How-to run MATLAB: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757462/How-to+run+MATLAB
+How-to run Mathematica: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757503/How-to+run+Mathematica
+How-to: Using R via the terminal: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2921693187/How-to+Using+R+via+the+terminal
+How-To: Creating personalized conda environments: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2916614147/How-To+Creating+personalized+conda+environments
+How-to: Sharing/exporting conda environments: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3037134854/How-to+Sharing+exporting+conda+environments
+How-to: Use VSCode to Connect to Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3068887048/How-to+Use+VSCode+to+Connect+to+Talapas
+How-To: Installing R and R packages using conda: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3088187436/How-To+Installing+R+and+R+packages+using+conda
+How-To: Tracking Submitted Job Status: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3154837510/How-To+Tracking+Submitted+Job+Status
+How-To: Running Alphafold3 on Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3273261059/How-To+Running+Alphafold3+on+Talapas
+How to Login to Talapas: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756485/How+to+Login+to+Talapas
+How-to Start an Interactive Job: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756536/How-to+Start+an+Interactive+Job
+How-to Submit a Job: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756568/How-to+Submit+a+Job
+How-to Submit a GPU Job: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756602/How-to+Submit+a+GPU+Job
+How-to Submit a Hybrid Job: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756637/How-to+Submit+a+Hybrid+Job
+How-to Submit a MPI Job: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756676/How-to+Submit+a+MPI+Job
+How-to Use the preempt Partition: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756724/How-to+Use+the+preempt+Partition
+How-to Submit an Array Job: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756758/How-to+Submit+an+Array+Job
+How-to Submit an OpenMP Job: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756791/How-to+Submit+an+OpenMP+Job
+How-to Run an X11 application: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756828/How-to+Run+an+X11+application
+How-to Use LMOD: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756856/How-to+Use+LMOD
+Globus: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756888/Globus
+How-to: Login to the Talapas Globus endpoint: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757043/How-to+Login+to+the+Talapas+Globus+endpoint
+How-to: Transfer files between Globus endpoints: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757193/How-to+Transfer+files+between+Globus+endpoints
+How-to: Install Globus Connect Personal: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756915/How-to+Install+Globus+Connect+Personal
+How-to: Enable Globus Plus: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755756947/How-to+Enable+Globus+Plus
+How-to: Create a Globus Guest Collection: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757104/How-to+Create+a+Globus+Guest+Collection
+How-to: Install Globus CLI: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757302/How-to+Install+Globus+CLI
+How-to: Use Globus CLI on Talapas: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757340/How-to+Use+Globus+CLI+on+Talapas
+How-to: Install Globus Connect Personal: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756915/How-to+Install+Globus+Connect+Personal
+How-to: Enable Globus Plus: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756947/How-to+Enable+Globus+Plus
+How-to: Login to the Talapas Globus endpoint: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757043/How-to+Login+to+the+Talapas+Globus+endpoint
+How-to: Create a Globus Guest Collection: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757104/How-to+Create+a+Globus+Guest+Collection
+How-to: Transfer files between Globus endpoints: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757193/How-to+Transfer+files+between+Globus+endpoints
+How-to: Install Globus CLI: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757302/How-to+Install+Globus+CLI
+How-to: Use Globus CLI on Talapas: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757340/How-to+Use+Globus+CLI+on+Talapas
+How-to view Talapas compute usage: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757387/How-to+view+Talapas+compute+usage
+How-to Use Tensorflow/Keras on Talapas: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757418/How-to+Use+Tensorflow+Keras+on+Talapas
+How-to run MATLAB: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757462/How-to+run+MATLAB
+How-to run Mathematica: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757503/How-to+run+Mathematica
+Quick Start Guide: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757568/Quick+Start+Guide
+Partition List: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757624/Partition+List
+Open OnDemand: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757670/Open+OnDemand
+SLURM: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757724/SLURM
+PIRGs: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757773/PIRGs
+Research PIRG: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757815/Research+PIRG
+Class PIRG: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757843/Class+PIRG
+Research PIRG: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757815/Research+PIRG
+Class PIRG: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757843/Class+PIRG
+Software: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757873/Software
+Singularity: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757927/Singularity
+  How to create a singularity container (STUB): https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757957/How+to+create+a+singularity+container+STUB
+  How to run a container: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757985/How+to+run+a+container
+Software: Jupyter Notebook: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758015/Software+Jupyter+Notebook
+Software: SAS: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758051/Software+SAS
+Software: Stata: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758080/Software+Stata
+Software: Python (Python2 and Python3): https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758123/Software+Python+Python2+and+Python3
+Software: Gaussian: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758152/Software+Gaussian
+Software Issues in a Multi-User/HPC Environment: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755758185/Software+Issues+in+a+Multi-User+HPC+Environment
+Singularity: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757927/Singularity
+How to create a singularity container (STUB): https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757957/How+to+create+a+singularity+container+STUB
+How to run a container: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2755757985/How+to+run+a+container
+How to create a singularity container (STUB): https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757957/How+to+create+a+singularity+container+STUB
+How to run a container: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757985/How+to+run+a+container
+Software: Jupyter Notebook: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758015/Software+Jupyter+Notebook
+Software: SAS: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758051/Software+SAS
+Software: Stata: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758080/Software+Stata
+Software: Python (Python2 and Python3): https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758123/Software+Python+Python2+and+Python3
+Software: Gaussian: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758152/Software+Gaussian
+Software Issues in a Multi-User/HPC Environment: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758185/Software+Issues+in+a+Multi-User+HPC+Environment
+Scheduled Maintenance Windows: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758198/Scheduled+Maintenance+Windows
+Directory Structure: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758286/Directory+Structure
+Memory: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758330/Memory
+Release Notes for the new Talapas2 (2024): https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758386/Release+Notes+for+the+new+Talapas2+2024
+Managing Project Permissions: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2767126529/Managing+Project+Permissions
+How-To: Creating personalized conda environments: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2916614147/How-To+Creating+personalized+conda+environments
+How-to: Using R via the terminal: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2921693187/How-to+Using+R+via+the+terminal
+Mounting your S3 Bucket to your filesystem: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2971140108/Mounting+your+S3+Bucket+to+your+filesystem
+Accessing your S3 files via awscli: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2971336710/Accessing+your+S3+files+via+awscli
+Creating and Configuring an Amazon AWS S3 Bucket: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2971566082/Creating+and+Configuring+an+Amazon+AWS+S3+Bucket
+How-to: Sharing/exporting conda environments: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/3037134854/How-to+Sharing+exporting+conda+environments
+How-to: Use VSCode to Connect to Talapas: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/3068887048/How-to+Use+VSCode+to+Connect+to+Talapas
+How-To: Installing R and R packages using conda: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/3088187436/How-To+Installing+R+and+R+packages+using+conda
+How-To: Tracking Submitted Job Status: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/3154837510/How-To+Tracking+Submitted+Job+Status
+Accessing your S3 buckets via rclone: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/3176628226/Accessing+your+S3+buckets+via+rclone
+AWS S3: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/3176792065/AWS+S3
+Accessing your S3 buckets via rclone: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/3176628226/Accessing+your+S3+buckets+via+rclone
+Creating and Configuring an Amazon AWS S3 Bucket: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2971566082/Creating+and+Configuring+an+Amazon+AWS+S3+Bucket
+Mounting your S3 Bucket to your filesystem: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2971140108/Mounting+your+S3+Bucket+to+your+filesystem
+Accessing your S3 files via awscli: https://hpcrcf.atlassian.net/wiki/wiki/spaces/TW/pages/2971336710/Accessing+your+S3+files+via+awscli
+How-To: Running Alphafold3 on Talapas: https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/3273261059/How-To+Running+Alphafold3+on+Talapas

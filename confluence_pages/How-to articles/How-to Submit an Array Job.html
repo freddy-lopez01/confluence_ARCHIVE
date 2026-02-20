@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-to Submit an Array Job</title></head>
+<body>
+<h1>How-to Submit an Array Job</h1>
+<p></p><h2 id="How-toSubmitanArrayJob-Step-by-stepguide">Step-by-step guide</h2><p>While SLURM is not designed for HTC (High Throughput Computing) workloads, the use of job arrays can facilitate HTC like job submissions. To launch an array of jobs:</p><ol><li>Set the &quot;array&quot; option in your SLURM script</li><li>Use the resulting integer values to loop over your simulations, either by reading the integer into your executable as an input or by translating its value into to filenames, directories, etc.</li></ol><p>Let's look at a simple example:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash
+#SBATCH --partition=compute    ### Partition
+#SBATCH --job-name=ArrayJob    ### Job Name
+#SBATCH --time=00:10:00        ### WallTime
+#SBATCH --nodes=1              ### Number of Nodes
+#SBATCH --ntasks=1             ### Number of tasks per array job
+#SBATCH --array=0-19           ### Array index
+#SBATCH --account=hpcrcf       ### Account used for job submission
+
+echo &quot;I am Slurm job ${SLURM_JOB_ID}, array job ${SLURM_ARRAY_JOB_ID}, and array task ${SLURM_ARRAY_TASK_ID}.&quot;
+</pre>
+</div></div><p> Let's look at the output of this job:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence">[duckID@ln1 array]$ sbatch array.srun 
+Submitted batch job 20303
+[duckID@ln1 array]$ cat slurm-20303_1.out 
+I am Slurm job 20305, array job 20303, and array task 1.
+[duckID@ln1 array]$ cat slurm-20303_19.out 
+I am Slurm job 20323, array job 20303, and array task 19.
+[duckID@ln1 array]$ </pre>
+</div></div><p>Note that all jobs in the array share the same <code>SLURM_ARRAY_JOB_ID</code> but have a different <code>SLURM_JOB_ID</code>, i.e. they're separate jobs as far as SLURM is concerned. Most importantly, note the value of <code>SLURM_ARRAY_TASK_ID</code> corresponds directly to the array values we specified in our SLURM script. It's this value we will use to communicate to the job which specific job within the array of jobs that it's running.</p><p>SLURM will run the constituent jobs as resources become available.  It's even possible that they might all start simultaneously.  See the SLURM docs if you need to limit parallelism.</p><h2 id="How-toSubmitanArrayJob-Relatedarticles">Related articles</h2><p></p><p>
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="content-by-label macro-blank-experience ">
+                    <h5>Filter by label</h5>
+                <p>
+            There are no items with the selected labels at this time.
+                    </p>
+    </div>
+</p><p><br/></p><p><br/></p>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>How-to Start an Interactive Job</title></head>
+<body>
+<h1>How-to Start an Interactive Job</h1>
+<p>When you want to work interactively on a compute node</p><p>From a login node, invoke,</p><p /><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">srun --account=&lt;myPIRG&gt; --pty bash</pre>
+</div></div><p>This will launch a job on the default partition and ssh you to the assigned node.</p><p>Optionally, you may pass any of the regular job options to <code>srun</code>. If you wish to specify the partition on which you wish to run, the amount of memory, etc.</p><p>For example, to launch a job on the &quot;foo&quot; partition we would invoke,</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">srun --account=&lt;myPIRG&gt; --partition=foo --pty bash</pre>
+</div></div><p /><p>For a full list of options see <code>man srun</code></p><p>Note that, as with batch jobs, if there are no slots available in the partition you choose, the <code>srun</code> command will wait until one becomes available and then proceed. So, if the command seems to hang, this is probably what is happening.</p><p>If you know that you'll only need your interactive shell for a relatively short time (less than 24h), you might want to use the <code>--time</code> flag to specify a shorter time, which will increase the chance that it will be scheduled immediately. </p><p>For example, launch a job with a time limit of 90 minutes,</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">srun --account=&lt;myPIRG&gt; --pty --time=90 bash</pre>
+</div></div><p><span style="background-color: rgb(240,240,240);">A</span>fter 90 minutes, if you don't exit sooner, the job will be killed and you will be disconnected from the compute node.</p><h2 id="How-toStartanInteractiveJob-RunningInteractiveGPUjobs">Running Interactive GPU jobs </h2><p>Interactive jobs are not limited to CPU only jobs, you can also use GPUs when submitting an interactive job. </p><p>In order to do this, you’ll need to request a GPU. An example of this is seen below:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$ srun --account=racs --partition=interactivegpu --time=20 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem=500m --gpus=1 --constraint=gpu-10gb --pty bash</pre>
+</div></div><p><code>srun</code> → Submits and runs a job interactively in SLURM.</p><p><code>-account=racs</code> → Specifies the PIRG that the job will run under (This is the pirg you are part of, in my case it is the <code>racs</code> pirg)</p><p><code>--partition=interactivegpu</code> → Requests the <code>interactivegpu</code> partition, meaning it's likely optimized for interactive GPU use.</p><p><code>--time=20</code> → Sets a time limit of 20 minutes for the job. The default is 1 hour and a max of 12 hours.</p><p><code>--nodes=1</code> → Requests 1 compute node.</p><p><code>--ntasks=1</code> → Specifies 1 task for the job (useful for MPI workloads, but here it just means one job instance).</p><p><code>--cpus-per-task=1</code> → Allocates 1 CPU core per task.</p><p><code>--mem=500m</code> → Requests 500 MB of RAM.</p><p><code>--gpus=1</code> → Requests 1 GPU for the job.</p><p><code>--constraint=gpu-10gb</code> → Ensures the allocated GPU has at least 10GB of memory. Nodes in the interactivegpu partiton only have GPUs with 10GB memory so in this case we don’t have to specify. However, </p><p>other gpu nodes on Talapas have 10, 40, and 80 GB of GPU memory and are requested with gpu-10gb, gpu-40gb, and gpu-80gb</p><p><code>--pty</code> → Runs the command in a pseudo-terminal (interactive session).</p><p><code>bash</code> → Starts a Bash shell in the allocated environment.</p><h2 id="How-toStartanInteractiveJob-Relatedarticles">Related articles</h2><p></p>
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="content-by-label macro-blank-experience ">
+                    <h5>Filter by label</h5>
+                <p>
+            There are no items with the selected labels at this time.
+                    </p>
+    </div>
+<p /><p />
+</body>
+</html>

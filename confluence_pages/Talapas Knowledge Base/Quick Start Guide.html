@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Quick Start Guide</title></head>
+<body>
+<h1>Quick Start Guide</h1>
+<p>This guide provides the basics of connecting to and using the Talapas HPC cluster.</p><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1771547278302 {padding: 0px;}
+div.rbtoc1771547278302 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1771547278302 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1771547278302'>
+<ul class='toc-indentation'>
+<li><a href='#QuickStartGuide-GettingaTalapasAccount'>Getting a Talapas Account</a></li>
+<li><a href='#QuickStartGuide-LoggingontoTalapas'>Logging on to Talapas</a></li>
+<li><a href='#QuickStartGuide-TransferringFilestoandfromTalapas'>Transferring Files to and from Talapas</a></li>
+<li><a href='#QuickStartGuide-StoringyourData'>Storing your Data</a></li>
+<li><a href='#QuickStartGuide-Software'>Software</a></li>
+<li><a href='#QuickStartGuide-SLURMAccounts'>SLURM Accounts</a></li>
+<li><a href='#QuickStartGuide-RunningaBatchJob'>Running a Batch Job</a></li>
+<li><a href='#QuickStartGuide-Trackingyourjob'>Tracking your job</a></li>
+<li><a href='#QuickStartGuide-RunninganInteractiveJob'>Running an Interactive Job</a>
+<ul class='toc-indentation'>
+<li><a href='#QuickStartGuide-RunningGraphicalInteractiveJobs'>Running Graphical Interactive Jobs</a></li>
+</ul>
+</li>
+<li><a href='#QuickStartGuide-RequestingSpaceandTime'>Requesting Space and Time</a></li>
+<li><a href='#QuickStartGuide-SpecialHandlingforQuarterlyMaintenanceEvents'>Special Handling for Quarterly Maintenance Events</a></li>
+<li><a href='#QuickStartGuide-BeingaGoodClusterCitizen'>Being a Good Cluster Citizen</a></li>
+<li><a href='#QuickStartGuide-GettingHelp'>Getting Help</a></li>
+<li><a href='#QuickStartGuide-Relatedarticles'>Related articles</a></li>
+</ul>
+</div></p><h1 id="QuickStartGuide-GettingaTalapasAccount">Getting a Talapas Account</h1><p>If you don't already have an account, see the <a class="external-link" href="https://racs.uoregon.edu/request-access" rel="nofollow">Request Access</a> page to get one.</p><h1 id="QuickStartGuide-LoggingontoTalapas">Logging on to Talapas</h1><p>See our guide: <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756485/How+to+Login+to+Talapas" data-linked-resource-id="2755756485" data-linked-resource-version="9" data-linked-resource-type="page">How to Login to Talapas</a></p><h1 id="QuickStartGuide-TransferringFilestoandfromTalapas">Transferring Files to and from Talapas</h1><p>If you're accessing Talapas from Linux or Mac OS X, you can use <code>scp</code> to transfer files.  For example, type</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">scp chr1.fasta myusername@login.talapas.uoregon.edu:.</pre>
+</div></div><p>to copy the named file to your Talapas home directory.</p><p>There are also GUI tools available for file transfer via SCP or SFTP.  Filezilla is available for all common platforms.</p><p>Also, Globus is available, and is particularly useful for the transfer of large files. Here's a link to our wiki page, <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756888/Globus" data-linked-resource-id="2755756888" data-linked-resource-version="5" data-linked-resource-type="page">Globus</a></p><h1 id="QuickStartGuide-StoringyourData">Storing your Data</h1><p>As a Talapas user, you have these directories available for storing and manipulating your files.</p><ul><li>Your Linux home directory.  This is the directory you start in when you log in.  It's shared across all Talapas hosts.  This directory is for small configuration files, etc.  The quota is limited to 250GB and cannot be expanded.</li><li>Your project directory, <code>/projects/GROUP/</code>, where <em>GROUP</em> is the name of your PIRG (and also your Linux primary group).  This is the directory you should use for large data files, etc.  This directory shares a large quota with your PIRG.</li><li>Your PIRG's shared directory, <code>/projects/GROUP/shared</code>.  This directory is for data that you want to share with other members of your PIRG.  It also shares the PIRG quota, which can be expanded as needed.</li><li>The host temporary directory, <code>/tmp</code>.  Unlike the other directories, this directory is on a local host disk drive and is not shared across hosts.  It's for temporary data during a job.  Using this directory for intermediary data may speed up your job.  Please delete files you create here at the end of your job.</li></ul><p><br/></p><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p><strong>You are responsible for backing up all of your data on Talapas.  This data is <u>not</u> backed up by RACS.</strong></p><p>Some snapshotting is performed for all directories except for the host temporary directory, and in some cases lost files can be recovered from a snapshot.  This cannot be relied on as a backup, however.</p></div></div><p>See <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756394/Storage" data-linked-resource-id="2755756394" data-linked-resource-version="3" data-linked-resource-type="page">Storage</a> for more details.</p><h1 id="QuickStartGuide-Software">Software</h1><p>Read about how to find software on our <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757873/Software" rel="nofollow">Software</a> page.  Read on for the absolute basics.</p><p>Talapas uses the <a class="external-link" href="http://lmod.readthedocs.io/en/latest/" rel="nofollow">Lmod</a> environment module software to provide access to the various installed software packages.  Type</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">module spider blast</pre>
+</div></div><p>to see the available modules that are named like &quot;blast&quot;, for example.</p><p>To load a module so that you can use its commands, type</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">module load NAME</pre>
+</div></div><p>where <em>NAME</em> is the specific name of the module you'd like to load.  (You can specify the version as well, or omit it to get the default version.) </p><p>This may also load other modules needed by the module in question.  If you'd like to see all modules currently loaded, type</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">module list</pre>
+</div></div><p>Note that the module is loaded just for the current shell instance.  You'll need to do this again for each new shell.</p><p>If you need to unload a module, type</p><p>c</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">module unload NAME</pre>
+</div></div><p>(Lmod seperates modules into groups in order to avoid having incompatible modules loaded simultaneously.  To search for just modules that can be loaded without switching groups, use <code>module avail</code> instead of <code>module spider</code>.)</p><p>If you would like to unload <strong>all </strong>currently loaded modules, you can use the command below:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">module purge</pre>
+</div></div><p>See <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755756856/How-to+Use+LMOD" data-linked-resource-id="2755756856" data-linked-resource-version="1" data-linked-resource-type="page">How-to Use LMOD</a> for more details.</p><h1 id="QuickStartGuide-SLURMAccounts">SLURM Accounts</h1><p>In order to ensure correct service charges, all SLURM jobs on Talapas require that an account be specified.  You can do this explicitly using the <code>--account</code> (or <code>-A</code>) option to <code>sbatch</code> or srun.  This is shown in the first example below, but omitted from the rest for clarity.  Alternatively, you can set the environment variables <code>SLURM_ACCOUNT</code> and <code>SBATCH_ACCOUNT</code> in your <code>~/.bash_profile</code> if you like.</p><p>If your SLURM job invokes subsidiary calls to 'sbatch', you might also need to include lines like this in your batch script to make sure that the subsidiary 'sbatch' calls also see the account information:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">export SLURM_ACCOUNT=$SLURM_JOB_ACCOUNT
+export SBATCH_ACCOUNT=$SLURM_JOB_ACCOUNT</pre>
+</div></div><p><br/></p><p>Note that if you a member of multiple PIRGs, it is your responsibility to specify the correct account for each job.</p><p>If you're not sure what your PIRG/account name is, you can use the groups command.  It will show a list of groups that you're in.  A few are system groups that you cannot charge to (<em>e.g.</em>, <code>talapas</code>, <code>gaussian</code>).  But within that list you should recognize the PIRGs that you are a member of.</p><h1 id="QuickStartGuide-RunningaBatchJob">Running a Batch Job</h1><p>Talapas uses the <a class="external-link" href="https://slurm.schedmd.com/" rel="nofollow">SLURM</a> job scheduler and resource manager to provide a way to submit large computational tasks to the cluster in a batch fashion.</p><p>As a basic example, here is a simple batch script to run the <code>hostname</code> command on one compute node.  To run it, first create a file <code>hostname.batch</code> containing these lines:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>hostname.batch</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">#!/bin/bash
+#SBATCH --account=&lt;myaccount&gt;   ### change this to your actual account for charging
+#SBATCH --partition=compute     ### queue to submit to
+#SBATCH --job-name=myhostjob    ### job name
+#SBATCH --output=hostname.out   ### file in which to store job stdout
+#SBATCH --error=hostname.err    ### file in which to store job stderr
+#SBATCH --time=5                ### wall-clock time limit, in minutes
+#SBATCH --mem=100M              ### memory limit per node, in MB
+#SBATCH --nodes=1               ### number of nodes to use
+#SBATCH --ntasks-per-node=1     ### number of tasks to launch per node
+#SBATCH --cpus-per-task=1       ### number of cores for each task
+
+hostname</pre>
+</div></div><p>Then, to actually submit the job for execution, type</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">sbatch hostname.batch</pre>
+</div></div><p>When a job is submitted, SLURM considers all of the resources requested (e.g., CPU cores, memory, time, GPUs) together with the set of currently running and queued jobs.  Once compute nodes are available to run your job, it will be run.</p><p>Note that your job will <em>not </em>run until the resources you have requested are available.  This means that you may be able to get your job to run sooner by requesting fewer resources.  For example, if your job will run in 1000MB, it's better not to request 10000MB, as it may take significantly longer for those resources to become available.</p><p>Batch jobs are run in a manner that's not dependent on your current terminal, so once a job is submitted, it no longer depends on your being logged in, etc.  Job output will be available in the specified files when it has completed.  You can monitor your job's progress using the <code>squeue</code> and <code>sacct</code> commands.  For example</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">$ sbatch hostname.batch
+Submitted batch job 12345
+
+# checking with squeue, we see that the job has started running (state is &#39;R&#39;)
+$ squeue -j 12345
+   JOBID PARTITION     NAME        USER ST       TIME  NODES NODELIST(REASON)
+    12345  compute     myhostjob   joec  R       5:08      1 n003
+
+# later, we see that the job has successfully completed
+$ sacct -j 12345
+       JobID    JobName  Partition    Account  AllocCPUS      State ExitCode
+------------ ---------- ---------- ---------- ---------- ---------- --------
+12345       myhostjob+    compute    joegrp         1     COMPLETED      0:0
+12345.batch      batch               joegrp         1     COMPLETED      0:0
+12345.exte+     extern               joegrp         1     COMPLETED      0:0</pre>
+</div></div><p>If needed, you can also kill a job using its job id.  This will terminate it if it has already started running, or remove it from the queue if it hasn't started yet.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">scancel 12345</pre>
+</div></div><p>SLURM uses a number of queues, which it calls <em>partitions</em>, to run jobs with different properties.  Normal jobs will use the compute partition, but there are other partitions for jobs that need to run longer than a day, need more memory, or need to use GPUs, for example.  You can use the <code>sinfo</code> command to see detailed information about the partitions and their states.</p><p>See <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757624/Partition+List" data-linked-resource-id="2755757624" data-linked-resource-version="2" data-linked-resource-type="page">Partition List</a> for information on the available partitions.</p><h1 id="QuickStartGuide-Trackingyourjob">Tracking your job</h1><p>To monitor the progress of your job—from submission to execution and completion—refer to our <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/3154837510/How-To+Tracking+Submitted+Job+Status" data-linked-resource-id="3154837510" data-linked-resource-version="1" data-linked-resource-type="page">How-To: Tracking Submitted Job Status</a> guide. This documentation provides step-by-step instructions on the most effective method to stay updated on your job's status.</p><h1 id="QuickStartGuide-RunninganInteractiveJob">Running an Interactive Job</h1><p>For long-running computational tasks, batch jobs are the way to go.  But sometimes you will want to get an interactive shell on a compute node.  This is useful for quickly testing your scripts, or for running interactive programs like MATLAB or SAS that are too computationally intensive to run on a login node.</p><p>You can start a shell like this</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence">srun --account=hpcrcf --pty --partition=compute --mem=1024M --time=240 bash</pre>
+</div></div><p>Most of the flags work just as in batch scripts, above.  This command requests a single core (the default) on a node in the compute partition, with 1024MB of memory, for four hours.  (After four hours, the shell and all commands running under it will be killed.)</p><p>This will often start your shell immediately, but if all nodes are in use, you might have to wait a while.  The shell will start once resources become available.</p><p>In most regards, this works like a typical remote shell.  If your local workstation crashes, for example, the shell will be logged out.  For this reason, batch jobs are better when feasible.</p><p>The above command is good for running single programs.  If you'll be doing something that will invoke multiple parallel processes or threads, like a parallel make or multi-threaded program, you might want to add a <code>--cpus-per-task=N</code> flag to allocate more cores.  <strong>Note that on Talapas, using <code>--ntasks</code> (or <code>-n</code>) instead of <code>--cpus-per-task</code> (or <code>-c</code>) is virtually always the wrong thing to do, and will make your session run more slowly.</strong></p><h2 id="QuickStartGuide-RunningGraphicalInteractiveJobs">Running Graphical Interactive Jobs</h2><p>If your interactive job will involve a program like rstudio, which uses X11 to provide graphical output, there are several options.  You can use the <code>srun --x11</code> flag like so to forward your X11 connection back to your workstation X server.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence">srun --account=hpcrcf --x11 --pty --partition=compute --mem=4G --time=4:00 bash</pre>
+</div></div><p>For some cases, the alternative script <code>xrun</code> works better.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence">xrun --account=hpcrcf --partition=compute --mem=1024 --time=4 bash</pre>
+</div></div><p>Note that this script supports only a subset of the <code>srun</code> flags and has some quirks.  The <code>--mem</code> value must be a whole number and is in megabytes.  The <code>--time</code> value is in HH:MM format, but if only a whole number is specified, it is take as hours (rather than minutes).</p><p>In order for this to work correctly, you will need to be running an X server on your local workstation, and you'll have to forward X traffic when you connect to a login node.  This is typically done by using <code>ssh -Y</code> or its equivalent.</p><p>The final option, which is far simpler if it works for your case, is to simply start a desktop session using Open OnDemand.  This does not require an X11 server on your workstation, but rather runs the server on the compute node, forwarding traffic via a web browser-based VNC client.  See the <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755757670/Open+OnDemand" data-linked-resource-id="2755757670" data-linked-resource-version="7" data-linked-resource-type="page">Open OnDemand</a> page for more details.</p><h1 id="QuickStartGuide-RequestingSpaceandTime">Requesting Space and Time</h1><p>For every SLURM job you should specify the amount of memory the job needs (with <code>--mem</code> and related flags) and the amount of time it needs (with <code>--time</code>).  If you don't do so, default values are used, but these are often less than ideal.</p><p>As a general rule, the fewer resources your job requires, the sooner it will run.  This is because smaller/shorter jobs are easier for SLURM to schedule sooner.  (Requesting fewer resources also benefits other users by allowing SLURM to schedule cluster resources more efficiently.)  That said, if you specify less space or time than your job needs, it will be killed before it can complete, since these specifications are enforced.  So, you want to err somewhat on the high side.  For any given application, you might have to experiment some to get this right.</p><p>For memory, the default is to be allocated a proportional amount of available RAM from the node.  So, for example, if you request one CPU core on a node that has 28 cores and 104GB of RAM, the default will be about 3.7GB of memory.  (A corollary is that if you request all of the cores for a node, you'll get all of the available RAM by default.)  Some nodes have more cores and/or RAM, so this may vary, but 3.7GB is currently the smallest default for all Talapas nodes.  See <a href="https://hpcrcf.atlassian.net/wiki/spaces/TCP/pages/6763193/Machine+Specifications" data-linked-resource-id="6763193" data-linked-resource-version="8" data-linked-resource-type="page">Machine Specifications</a> for more detailed information about the available nodes.</p><p>If your job needs more than the default, you must explicitly specify a larger value.  Alternatively, if your job needs less, you might want to specify less, which will increase the odds that it will be scheduled sooner.</p><p>For time, the default varies by partition, but is generally the maximum available for the partition.  For the compute partition, the default is currently 24 hours.  For the computelong partition, it's currently two weeks.  If your job will take significantly less time, you can specify a shorter duration, to increase the odds that it will be scheduled sooner.</p><p>In order to help estimate your job's requirements, you can use sacct to see what prior jobs required</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence">sacct -j JOBID --format=JobID,JobName,ReqMem,MaxRSS,Elapsed</pre>
+</div></div><p>where JOBID is the numeric ID of a job that previously complete.  This will produce output like this</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence" data-theme="Confluence">sacct -j 301111 --format=JobID,JobName,ReqMem,MaxRSS,Elapsed
+       JobID    JobName     ReqMem     MaxRSS    Elapsed
+------------ ---------- ---------- ---------- ----------
+301111        myjobname     3800Mc              16:00:28
+301111.batch      batch     3800Mc    197180K   16:00:30
+301111.exte+     extern     3800Mc      2172K   16:00:29</pre>
+</div></div><p>This job used about 193MB (197180K) of RAM at its peak and ran for a bit over 16 hours.</p><p>There's also a helper script 'seff' that provides similar information and is a bit easier to type.  Just say &quot;seff JOBID&quot;.</p><p>See <a href="https://hpcrcf.atlassian.net/wiki/spaces/TW/pages/2755758330/Memory" data-linked-resource-id="2755758330" data-linked-resource-version="1" data-linked-resource-type="page">Memory</a> for more details.</p><h1 id="QuickStartGuide-SpecialHandlingforQuarterlyMaintenanceEvents">Special Handling for Quarterly Maintenance Events</h1><p>Approximately once per quarter, Talapas is taken down for maintenance, to update software and hardware, make repairs, etc.  To minimize the disruption, SLURM reservations are added to &quot;block out&quot; those times.  If you take no special steps, a job request that you make that runs into a maintenance window will be held and run <em>after</em> the window.</p><p>This is often what you'd want.  But, sometimes you might want a job to start right away, even if the entire optimal running time is not available.  You can specify this using the &quot;--min-time&quot; flag to specify a minimum acceptable time limit for the job.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>hostname.batch</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">...
+#SBATCH --time=0-8:00:00
+#SBATCH --time-min=0-1:00:00
+...</pre>
+</div></div><p>Using the above flag, you'll normally get a time limit of eight hours.  But, if there are reservations that would delay the start of your job, SLURM will consider any  time limit down to one hour to be acceptable and start the job immediately.  (SLURM will prefer the largest available time limit.)</p><h1 id="QuickStartGuide-BeingaGoodClusterCitizen">Being a Good Cluster Citizen</h1><p>Always keep in mind that the cluster is a shared resource and that your behavior can negatively affect other users.  In furtherance of overall user experience, significant computation on the login nodes is forbidden, as mentioned above.</p><p>Similarly, &quot;wasting&quot; compute time, etc., with jobs that are idling or simply meant to &quot;hold&quot; a node is likewise forbidden.  When you're done with an interactive job, please log out.  If you have an upcoming deadline, please talk to us about your needs, rather than grabbing and holding compute resources.</p><p>In short, don't be <em>that user</em>.  Your fellow users will thank you!</p><h1 id="QuickStartGuide-GettingHelp">Getting Help</h1><p>If you run into trouble, see the more detailed documentation on this site, or feel free to submit a ticket describing your problem.  It will be very helpful if you can provide the job ID in question, together with the script you're trying to run and any error messages, etc.</p><h1 id="QuickStartGuide-Relatedarticles">Related articles</h1><p></p><p>
+
+
+
+
+
+
+
+
+
+
+
+    
+    <ul class="content-by-label">
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755758330" data-linked-resource-id="2755758330" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755758330/Memory">Memory</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="365166623"><a class="aui-label-split-main" href="/wiki/label/memory" rel="tag">memory</a></li><li class="aui-label " data-label-id="7089575"><a class="aui-label-split-main" href="/wiki/label/slurm" rel="tag">slurm</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755758123" data-linked-resource-id="2755758123" data-linked-resource-type="page" data-linked-resource-version="3" href="/wiki/spaces/TW/pages/2755758123/Software+Python+Python2+and+Python3">Software: Python (Python2 and Python3)</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="2625110035"><a class="aui-label-split-main" href="/wiki/label/conda" rel="tag">conda</a></li><li class="aui-label " data-label-id="7287764"><a class="aui-label-split-main" href="/wiki/label/software" rel="tag">software</a></li><li class="aui-label " data-label-id="764674075"><a class="aui-label-split-main" href="/wiki/label/python" rel="tag">python</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755758080" data-linked-resource-id="2755758080" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755758080/Software+Stata">Software: Stata</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="168099904"><a class="aui-label-split-main" href="/wiki/label/stata" rel="tag">stata</a></li><li class="aui-label " data-label-id="171311147"><a class="aui-label-split-main" href="/wiki/label/statistics" rel="tag">statistics</a></li><li class="aui-label " data-label-id="7287764"><a class="aui-label-split-main" href="/wiki/label/software" rel="tag">software</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755758051" data-linked-resource-id="2755758051" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755758051/Software+SAS">Software: SAS</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7287764"><a class="aui-label-split-main" href="/wiki/label/software" rel="tag">software</a></li><li class="aui-label " data-label-id="171343916"><a class="aui-label-split-main" href="/wiki/label/sas" rel="tag">sas</a></li><li class="aui-label " data-label-id="171311147"><a class="aui-label-split-main" href="/wiki/label/statistics" rel="tag">statistics</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757873" data-linked-resource-id="2755757873" data-linked-resource-type="page" data-linked-resource-version="4" href="/wiki/spaces/TW/pages/2755757873/Software">Software</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7287762"><a class="aui-label-split-main" href="/wiki/label/modules" rel="tag">modules</a></li><li class="aui-label " data-label-id="7287764"><a class="aui-label-split-main" href="/wiki/label/software" rel="tag">software</a></li><li class="aui-label " data-label-id="7287767"><a class="aui-label-split-main" href="/wiki/label/compilers" rel="tag">compilers</a></li><li class="aui-label " data-label-id="7287345"><a class="aui-label-split-main" href="/wiki/label/mpi" rel="tag">mpi</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757724" data-linked-resource-id="2755757724" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755757724/SLURM">SLURM</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7089575"><a class="aui-label-split-main" href="/wiki/label/slurm" rel="tag">slurm</a></li><li class="aui-label " data-label-id="7091307"><a class="aui-label-split-main" href="/wiki/label/jobs" rel="tag">jobs</a></li><li class="aui-label " data-label-id="7091312"><a class="aui-label-split-main" href="/wiki/label/submitting" rel="tag">submitting</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757624" data-linked-resource-id="2755757624" data-linked-resource-type="page" data-linked-resource-version="2" href="/wiki/spaces/TW/pages/2755757624/Partition+List">Partition List</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7312060"><a class="aui-label-split-main" href="/wiki/label/partitions" rel="tag">partitions</a></li><li class="aui-label " data-label-id="7312121"><a class="aui-label-split-main" href="/wiki/label/nodes" rel="tag">nodes</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755757462" data-linked-resource-id="2755757462" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755757462/How-to+run+MATLAB">How-to run MATLAB</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="997752838"><a class="aui-label-split-main" href="/wiki/label/matlab" rel="tag">matlab</a></li><li class="aui-label " data-label-id="7089575"><a class="aui-label-split-main" href="/wiki/label/slurm" rel="tag">slurm</a></li><li class="aui-label " data-label-id="6762265"><a class="aui-label-split-main" href="/wiki/label/kb-how-to-article" rel="tag">kb-how-to-article</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756856" data-linked-resource-id="2755756856" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755756856/How-to+Use+LMOD">How-to Use LMOD</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7287764"><a class="aui-label-split-main" href="/wiki/label/software" rel="tag">software</a></li><li class="aui-label " data-label-id="7287762"><a class="aui-label-split-main" href="/wiki/label/modules" rel="tag">modules</a></li><li class="aui-label " data-label-id="7321200"><a class="aui-label-split-main" href="/wiki/label/lmod" rel="tag">lmod</a></li><li class="aui-label " data-label-id="6762265"><a class="aui-label-split-main" href="/wiki/label/kb-how-to-article" rel="tag">kb-how-to-article</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756791" data-linked-resource-id="2755756791" data-linked-resource-type="page" data-linked-resource-version="4" href="/wiki/spaces/TW/pages/2755756791/How-to+Submit+an+OpenMP+Job">How-to Submit an OpenMP Job</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7089575"><a class="aui-label-split-main" href="/wiki/label/slurm" rel="tag">slurm</a></li><li class="aui-label " data-label-id="7091307"><a class="aui-label-split-main" href="/wiki/label/jobs" rel="tag">jobs</a></li><li class="aui-label " data-label-id="7091312"><a class="aui-label-split-main" href="/wiki/label/submitting" rel="tag">submitting</a></li><li class="aui-label " data-label-id="7287295"><a class="aui-label-split-main" href="/wiki/label/openmp" rel="tag">openmp</a></li><li class="aui-label " data-label-id="6762265"><a class="aui-label-split-main" href="/wiki/label/kb-how-to-article" rel="tag">kb-how-to-article</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756758" data-linked-resource-id="2755756758" data-linked-resource-type="page" data-linked-resource-version="2" href="/wiki/spaces/TW/pages/2755756758/How-to+Submit+an+Array+Job">How-to Submit an Array Job</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7089575"><a class="aui-label-split-main" href="/wiki/label/slurm" rel="tag">slurm</a></li><li class="aui-label " data-label-id="7091307"><a class="aui-label-split-main" href="/wiki/label/jobs" rel="tag">jobs</a></li><li class="aui-label " data-label-id="7091312"><a class="aui-label-split-main" href="/wiki/label/submitting" rel="tag">submitting</a></li><li class="aui-label " data-label-id="7287583"><a class="aui-label-split-main" href="/wiki/label/array" rel="tag">array</a></li><li class="aui-label " data-label-id="6762265"><a class="aui-label-split-main" href="/wiki/label/kb-how-to-article" rel="tag">kb-how-to-article</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756724" data-linked-resource-id="2755756724" data-linked-resource-type="page" data-linked-resource-version="2" href="/wiki/spaces/TW/pages/2755756724/How-to+Use+the+preempt+Partition">How-to Use the preempt Partition</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="733184006"><a class="aui-label-split-main" href="/wiki/label/preempt" rel="tag">preempt</a></li><li class="aui-label " data-label-id="7089575"><a class="aui-label-split-main" href="/wiki/label/slurm" rel="tag">slurm</a></li><li class="aui-label " data-label-id="6762265"><a class="aui-label-split-main" href="/wiki/label/kb-how-to-article" rel="tag">kb-how-to-article</a></li><li class="aui-label " data-label-id="7091307"><a class="aui-label-split-main" href="/wiki/label/jobs" rel="tag">jobs</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756676" data-linked-resource-id="2755756676" data-linked-resource-type="page" data-linked-resource-version="14" href="/wiki/spaces/TW/pages/2755756676/How-to+Submit+a+MPI+Job">How-to Submit a MPI Job</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7089575"><a class="aui-label-split-main" href="/wiki/label/slurm" rel="tag">slurm</a></li><li class="aui-label " data-label-id="7091307"><a class="aui-label-split-main" href="/wiki/label/jobs" rel="tag">jobs</a></li><li class="aui-label " data-label-id="7091312"><a class="aui-label-split-main" href="/wiki/label/submitting" rel="tag">submitting</a></li><li class="aui-label " data-label-id="7287345"><a class="aui-label-split-main" href="/wiki/label/mpi" rel="tag">mpi</a></li><li class="aui-label " data-label-id="6762265"><a class="aui-label-split-main" href="/wiki/label/kb-how-to-article" rel="tag">kb-how-to-article</a></li><li class="aui-label " data-label-id="7289268"><a class="aui-label-split-main" href="/wiki/label/parallel" rel="tag">parallel</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756637" data-linked-resource-id="2755756637" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755756637/How-to+Submit+a+Hybrid+Job">How-to Submit a Hybrid Job</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="6762265"><a class="aui-label-split-main" href="/wiki/label/kb-how-to-article" rel="tag">kb-how-to-article</a></li><li class="aui-label " data-label-id="7089575"><a class="aui-label-split-main" href="/wiki/label/slurm" rel="tag">slurm</a></li><li class="aui-label " data-label-id="7287295"><a class="aui-label-split-main" href="/wiki/label/openmp" rel="tag">openmp</a></li><li class="aui-label " data-label-id="7287345"><a class="aui-label-split-main" href="/wiki/label/mpi" rel="tag">mpi</a></li><li class="aui-label " data-label-id="7091307"><a class="aui-label-split-main" href="/wiki/label/jobs" rel="tag">jobs</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                                <a id="2755756602" data-linked-resource-id="2755756602" data-linked-resource-type="page" data-linked-resource-version="1" href="/wiki/spaces/TW/pages/2755756602/How-to+Submit+a+GPU+Job">How-to Submit a GPU Job</a>
+                                             <span class="smalltext">(Talapas Knowledge Base)</span>
+             
+                        
+                        <div class="label-details">
+                                
+                                
+    
+    <ul class="label-list " >
+                    
+        <li class="aui-label " data-label-id="7089575"><a class="aui-label-split-main" href="/wiki/label/slurm" rel="tag">slurm</a></li><li class="aui-label " data-label-id="7091307"><a class="aui-label-split-main" href="/wiki/label/jobs" rel="tag">jobs</a></li><li class="aui-label " data-label-id="7091312"><a class="aui-label-split-main" href="/wiki/label/submitting" rel="tag">submitting</a></li><li class="aui-label " data-label-id="7289625"><a class="aui-label-split-main" href="/wiki/label/gpu" rel="tag">gpu</a></li><li class="aui-label " data-label-id="6762265"><a class="aui-label-split-main" href="/wiki/label/kb-how-to-article" rel="tag">kb-how-to-article</a></li>
+            </ul>
+            </div>
+                    </div>
+    </li>
+    </ul>
+</p>
+</body>
+</html>
